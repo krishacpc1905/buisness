@@ -1,0 +1,53 @@
+:root {
+  /* P3: Ivory Pearl, Blush Lotus & Rose Gold Palette */
+  --blush-lotus-950: #3d1d24;
+  --blush-lotus-900: #592b34;
+  --blush-lotus-800: #753b46;
+  --blush-lotus-700: #93505c;
+  --blush-lotus-600: #b26b76;
+  --blush-lotus-500: #c98591;
+
+  --gold-800: #7d4f46;
+  --gold-700: #9e685d;
+  --gold-600: #bc8277;
+  --gold-500: #d19b8e;
+  --gold-400: #e5bbb0;
+  --gold-300: #f2d7cf;
+  --gold-200: #faeae5;
+  --gold-100: #fff6f3;
+
+  --ivory-50: #fffefd;
+  --ivory-100: #fff8f6;
+  --ivory-200: #f7e8ea;
+  --ivory-300: #ebd1d6;
+  --parchment: #faf0f1;
+
+  --ink-900: #3b1e23;
+  --ink-700: #633d44;
+  --ink-500: #875e66;
+  --ink-400: #a68087;
+
+  /* Ceremony Accent Colors */
+  --amber-deep: #85521d;
+  --amber-mid: #c98b42;
+  --rose-deep: #7a3242;
+  --rose-mid: #bd6a7c;
+  --emerald-deep: #2b544c;
+  --emerald-mid: #538a7f;
+
+  --border-gold: rgba(196, 134, 123, 0.42);
+  --border-gold-strong: rgba(217, 160, 148, 0.7);
+  --shadow-royal: 0 24px 62px rgba(122, 50, 66, 0.1), 0 8px 22px rgba(196, 134, 123, 0.12);
+  --shadow-velvet: 0 28px 70px rgba(70, 28, 38, 0.34), inset 0 1px 0 rgba(255, 240, 236, 0.25);
+  --shadow-gold: 0 14px 36px rgba(188, 130, 119, 0.32);
+
+  --font-display: 'Playfair Display', 'Cormorant Garamond', 'Noto Sans Gujarati', 'Noto Sans Devanagari', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', 'Playfair Display', 'Noto Sans Gujarati', 'Noto Sans Devanagari', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+
+  --radius-2xl: 32px;
+  --radius-xl: 24px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+}

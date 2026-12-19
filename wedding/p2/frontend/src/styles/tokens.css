@@ -1,0 +1,53 @@
+:root {
+  /* P2: Royal Emerald Palace & Champagne Gold Palette */
+  --emerald-950: #02140e;
+  --emerald-900: #04241a;
+  --emerald-800: #073829;
+  --emerald-700: #0b4d39;
+  --emerald-600: #11664c;
+  --emerald-500: #198261;
+
+  --gold-800: #6b4e0d;
+  --gold-700: #906b17;
+  --gold-600: #b89138;
+  --gold-500: #d5ae52;
+  --gold-400: #e7c97c;
+  --gold-300: #f3dfa6;
+  --gold-200: #fbf1d4;
+  --gold-100: #fdf8ea;
+
+  --ivory-50: #fffef9;
+  --ivory-100: #f5f2e8;
+  --ivory-200: #eae3cf;
+  --ivory-300: #d8ccb0;
+  --parchment: #efeadc;
+
+  --ink-900: #0d2119;
+  --ink-700: #29453a;
+  --ink-500: #4c6b5e;
+  --ink-400: #6f8a7f;
+
+  /* Ceremony Accent Colors */
+  --amber-deep: #7a4c06;
+  --amber-mid: #bf8312;
+  --rose-deep: #0b434f;
+  --rose-mid: #166c7d;
+  --emerald-deep: #04291e;
+  --emerald-mid: #0f6248;
+
+  --border-gold: rgba(196, 158, 72, 0.44);
+  --border-gold-strong: rgba(231, 201, 124, 0.72);
+  --shadow-royal: 0 28px 70px rgba(3, 28, 20, 0.14), 0 8px 22px rgba(184, 145, 56, 0.1);
+  --shadow-velvet: 0 32px 80px rgba(1, 15, 10, 0.56), inset 0 1px 0 rgba(251, 241, 212, 0.16);
+  --shadow-gold: 0 14px 36px rgba(184, 145, 56, 0.36);
+
+  --font-display: 'Playfair Display', 'Cormorant Garamond', 'Noto Sans Gujarati', 'Noto Sans Devanagari', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', 'Playfair Display', 'Noto Sans Gujarati', 'Noto Sans Devanagari', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+
+  --radius-2xl: 32px;
+  --radius-xl: 24px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+}

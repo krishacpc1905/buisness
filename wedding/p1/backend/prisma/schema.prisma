@@ -1,0 +1,47 @@
+// Production PostgreSQL schema (ready for `npx prisma migrate deploy` when DATABASE_URL is configured).
+// Out of the box, src/server.ts uses an atomic JSON store in ./data/store.json for instant zero-config local runs.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AttendingStatus {
+  YES
+  NO
+}
+
+enum FamilySide {
+  BRIDE
+  GROOM
+  BOTH
+}
+
+model Rsvp {
+  id               String          @id @default(cuid())
+  weddingSlug      String          @default("aanya-vivaan")
+  confirmationCode String          @unique
+  editToken        String          @unique
+  name             String
+  phone            String
+  phoneNormalized  String
+  attending        AttendingStatus
+  guestsCount      Int             @default(1)
+  events           String[]
+  familySide       FamilySide      @default(BOTH)
+  language         String          @default("en")
+  dietaryNotes     String?
+  message          String?
+  isPublicWish     Boolean         @default(false)
+  source           String          @default("web")
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  @@unique([weddingSlug, phoneNormalized])
+  @@index([weddingSlug, attending])
+  @@index([weddingSlug, createdAt])
+}

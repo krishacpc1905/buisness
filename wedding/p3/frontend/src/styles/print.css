@@ -1,0 +1,52 @@
+@media print {
+  body {
+    background: #fffefa !important;
+    color: #4a212a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-card {
+    display: block !important;
+    page-break-inside: avoid;
+  }
+}
+
+.print-only-card {
+  display: none;
+}
+
+.print-card-frame {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2.5rem 2.75rem;
+  border: 6px double #b07865;
+  border-radius: 16px;
+  background: #fffefa;
+  color: #4d232b;
+  text-align: center;
+}
+
+.print-card-parents {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.4rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid #c9927e;
+  border-radius: 12px;
+  background: #fdf8e7;
+  text-align: left;
+}
+
+.print-card-event-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px dashed #c9927e;
+  font-size: 0.92rem;
+  text-align: left;
+}

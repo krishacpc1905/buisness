@@ -1,0 +1,122 @@
+{
+  "rsvps": [
+    {
+      "id": "seed-p1-1",
+      "weddingSlug": "aanya-vivaan",
+      "confirmationCode": "AV-2027-1042",
+      "editToken": "seed-token-1042",
+      "name": "Priya & Rohan Mehta",
+      "phone": "+91 98251 33410",
+      "phoneNormalized": "9825133410",
+      "attending": "yes",
+      "guests": 4,
+      "functions": [
+        "haldi",
+        "garba",
+        "saatak",
+        "wedding"
+      ],
+      "familySide": "bride",
+      "language": "en",
+      "dietaryNotes": "2 Jain meals preferred",
+      "message": "May your home forever glow with laughter, grace, and endless blessings. Counting down the days!",
+      "isPublicWish": true,
+      "source": "web",
+      "createdAt": "2026-12-10T10:20:00.000Z",
+      "updatedAt": "2026-12-10T10:20:00.000Z"
+    },
+    {
+      "id": "seed-p1-2",
+      "weddingSlug": "aanya-vivaan",
+      "confirmationCode": "AV-2027-1188",
+      "editToken": "seed-token-1188",
+      "name": "Kiranbhai & Snehaben Shah",
+      "phone": "+91 98790 22114",
+      "phoneNormalized": "9879022114",
+      "attending": "yes",
+      "guests": 3,
+      "functions": [
+        "garba",
+        "saatak",
+        "wedding"
+      ],
+      "familySide": "groom",
+      "language": "gu",
+      "message": "Heartiest congratulations to both Malhotra and Desai families! Excited to dance Garba all night.",
+      "isPublicWish": true,
+      "source": "qr",
+      "createdAt": "2026-12-12T15:10:00.000Z",
+      "updatedAt": "2026-12-12T15:10:00.000Z"
+    },
+    {
+      "id": "seed-p1-3",
+      "weddingSlug": "aanya-vivaan",
+      "confirmationCode": "AV-2027-1205",
+      "editToken": "seed-token-1205",
+      "name": "Vikram & Anjali Joshi",
+      "phone": "+91 99099 77812",
+      "phoneNormalized": "9909977812",
+      "attending": "yes",
+      "guests": 2,
+      "functions": [
+        "haldi",
+        "wedding"
+      ],
+      "familySide": "both",
+      "language": "hi",
+      "message": "Two wonderful souls finding home in each other. Wishing Aanya & Vivaan a lifetime of joy!",
+      "isPublicWish": true,
+      "source": "web",
+      "createdAt": "2026-12-14T18:30:00.000Z",
+      "updatedAt": "2026-12-14T18:30:00.000Z"
+    },
+    {
+      "id": "seed-p2-1",
+      "weddingSlug": "rhea-kabir",
+      "confirmationCode": "RK-2027-2041",
+      "editToken": "seed-token-2041",
+      "name": "Naina & Siddharth Kapoor",
+      "phone": "+91 98111 45201",
+      "phoneNormalized": "9811145201",
+      "attending": "yes",
+      "guests": 2,
+      "functions": [
+        "haldi",
+        "garba",
+        "saatak",
+        "wedding"
+      ],
+      "familySide": "bride",
+      "language": "en",
+      "message": "Cannot wait to celebrate under the emerald palace arches of Udaipur with you two!",
+      "isPublicWish": true,
+      "source": "web",
+      "createdAt": "2026-12-11T09:15:00.000Z",
+      "updatedAt": "2026-12-11T09:15:00.000Z"
+    },
+    {
+      "id": "seed-p3-1",
+      "weddingSlug": "meera-aarav",
+      "confirmationCode": "MA-2027-3099",
+      "editToken": "seed-token-3099",
+      "name": "Ishaan & Kavya Sharma",
+      "phone": "+91 98290 66541",
+      "phoneNormalized": "9829066541",
+      "attending": "yes",
+      "guests": 3,
+      "functions": [
+        "haldi",
+        "garba",
+        "saatak",
+        "wedding"
+      ],
+      "familySide": "both",
+      "language": "en",
+      "message": "Wishing Meera & Aarav a lotus-blooming life filled with calm mornings and vibrant festivities.",
+      "isPublicWish": true,
+      "source": "web",
+      "createdAt": "2026-12-13T11:45:00.000Z",
+      "updatedAt": "2026-12-13T11:45:00.000Z"
+    }
+  ]
+}

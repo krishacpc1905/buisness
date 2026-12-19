@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#062c22"/>
+      <stop offset="100%" stop-color="#0d4e3c"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#faecc2"/>
+      <stop offset="50%" stop-color="#e8c772"/>
+      <stop offset="100%" stop-color="#faecc2"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="32%" r="60%">
+      <stop offset="0%" stop-color="#faecc2" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#e8c772" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#bgGrad)"/>
+  <rect width="1080" height="1350" fill="url(#glow)"/>
+  <g opacity="0.14">
+    <circle cx="540" cy="675" r="488.8" stroke="#e8c772" stroke-width="1.5" stroke-dasharray="6 8" fill="none"/>
+    <circle cx="540" cy="675" r="385.4" stroke="#e8c772" stroke-width="1.2" fill="none"/>
+    <circle cx="540" cy="675" r="263.20000000000005" stroke="#e8c772" stroke-width="1" fill="none"/>
+    <g transform="rotate(0 540 675)">
+      <path d="M540 205 C605.8 369.5 605.8 463.5 540 543.4 C474.2 463.5 474.2 369.5 540 205Z" stroke="#e8c772" stroke-width="1.4" fill="none"/>
+      <circle cx="540" cy="280.2" r="3.5" fill="#e8c772"/>
+    </g><g transform="rotate(22.5 540 675)">
+      <path d="M540 205 C605.8 369.5 605.8 463.5 540 543.4 C474.2 463.5 474.2 369.5 540 205Z" stroke="#e8c772" stroke-width="1.4" fill="none"/>
+      <circle cx="540" cy="280.2" r="3.5" fill="#e8c772"/>
+    </g><g transform="rotate(45 540 675)">
+      <path d="M540 205 C605.8 369.5 605.8 463.5 540 543.4 C474.2 463.5 474.2 369.5 540 205Z" stroke="#e8c772" stroke-width="1.4" fill="none"/>
+      <circle cx="540" cy="280.2" r="3.5" fill="#e8c772"/>
+    </g><g transform="rotate(67.5 540 675)">
+      <path d="M540 205 C605.8 369.5 605.8 463.5 540 543.4 C474.2 463.5 474.2 369.5 540 205Z" stroke="#e8c772" stroke-width="1.4" fill="none"/>
+      <circle cx="540" cy="280.2" r="3.5" fill="#e8c772"/>
+    </g><g transform="rotate(90 540 675)">
+      <path d="M540 205 C605.8 369.5 605.8 463.5 540 543.4 C474.2 463.5 474.2 369.5 540 205Z" stroke="#e8c772" stroke-width="1.4" fill="none"/>
+      <circle cx="540" cy="280.2" r="3.5" fill="#e8c772"/>
+    </g><g transform="rotate(112.5 540 675)">
+      <path d="M540 205 C605.8 369.5 605.8 463.5 540 543.4 C474.2 463.5 474.2 369.5 540 205Z" stroke="#e8c772" stroke-width="1.4" fill="none"/>
+      <circle cx="540" cy="280.2" r="3.5" fill="#e8c772"/>
+    </g><g transform="rotate(135 540 675)">
+      <path d="M540 205 C605.8 369.5 605.8 463.5 540 543.4 C474.2 463.5 474.2 369.5 540 205Z" stroke="#e8c772" stroke-width="1.4" fill="none"/>
+      <circle cx="540" cy="280.2" r="3.5" fill="#e8c772"/>
+    </g><g transform="rotate(157.5 540 675)">
+      <path d="M540 205 C605.8 369.5 605.8 463.5 540 543.4 C474.2 463.5 474.2 369.5 540 205Z" stroke="#e8c772" stroke-width="1.4" fill="none"/>
+      <circle cx="540" cy="280.2" r="3.5" fill="#e8c772"/>
+    </g><g transform="rotate(180 540 675)">
+      <path d="M540 205 C605.8 369.5 605.8 463.5 540 543.4 C474.2 463.5 474.2 369.5 540 205Z" stroke="#e8c772" stroke-width="1.4" fill="none"/>
+      <circle cx="540" cy="280.2" r="3.5" fill="#e8c772"/>
+    </g><g transform="rotate(202.5 540 675)">
+      <path d="M540 205 C605.8 369.5 605.8 463.5 540 543.4 C474.2 463.5 474.2 369.5 540 205Z" stroke="#e8c772" stroke-width="1.4" fill="none"/>
+      <circle cx="540" cy="280.2" r="3.5" fill="#e8c772"/>
+    </g><g transform="rotate(225 540 675)">
+      <path d="M540 205 C605.8 369.5 605.8 463.5 540 543.4 C474.2 463.5 474.2 369.5 540 205Z" stroke="#e8c772" stroke-width="1.4" fill="none"/>
+      <circle cx="540" cy="280.2" r="3.5" fill="#e8c772"/>
+    </g><g transform="rotate(247.5 540 675)">
+      <path d="M540 205 C605.8 369.5 605.8 463.5 540 543.4 C474.2 463.5 474.2 369.5 540 205Z" stroke="#e8c772" stroke-width="1.4" fill="none"/>
+      <circle cx="540" cy="280.2" r="3.5" fill="#e8c772"/>
+    </g><g transform="rotate(270 540 675)">
+      <path d="M540 205 C605.8 369.5 605.8 463.5 540 543.4 C474.2 463.5 474.2 369.5 540 205Z" stroke="#e8c772" stroke-width="1.4" fill="none"/>
+      <circle cx="540" cy="280.2" r="3.5" fill="#e8c772"/>
+    </g><g transform="rotate(292.5 540 675)">
+      <path d="M540 205 C605.8 369.5 605.8 463.5 540 543.4 C474.2 463.5 474.2 369.5 540 205Z" stroke="#e8c772" stroke-width="1.4" fill="none"/>
+      <circle cx="540" cy="280.2" r="3.5" fill="#e8c772"/>
+    </g><g transform="rotate(315 540 675)">
+      <path d="M540 205 C605.8 369.5 605.8 463.5 540 543.4 C474.2 463.5 474.2 369.5 540 205Z" stroke="#e8c772" stroke-width="1.4" fill="none"/>
+      <circle cx="540" cy="280.2" r="3.5" fill="#e8c772"/>
+    </g><g transform="rotate(337.5 540 675)">
+      <path d="M540 205 C605.8 369.5 605.8 463.5 540 543.4 C474.2 463.5 474.2 369.5 540 205Z" stroke="#e8c772" stroke-width="1.4" fill="none"/>
+      <circle cx="540" cy="280.2" r="3.5" fill="#e8c772"/>
+    </g>
+  </g>
+  
+    <g opacity="0.88">
+      <line x1="160" y1="0" x2="160" y2="150" stroke="#e8c772" stroke-width="2" opacity="0.7"/>
+          <path d="M138 182 Q160 142 182 182 L176 216 L144 216Z" fill="#e8c772" opacity="0.22" stroke="#e8c772" stroke-width="2"/>
+          <ellipse cx="160" cy="192" rx="8" ry="12" fill="#FFF3C4" opacity="0.88"/>
+          <circle cx="160" cy="192" r="22" fill="#FFF3C4" opacity="0.16"/><line x1="290" y1="0" x2="290" y2="210" stroke="#e8c772" stroke-width="2" opacity="0.7"/>
+          <path d="M268 242 Q290 202 312 242 L306 276 L274 276Z" fill="#e8c772" opacity="0.22" stroke="#e8c772" stroke-width="2"/>
+          <ellipse cx="290" cy="252" rx="8" ry="12" fill="#FFF3C4" opacity="0.88"/>
+          <circle cx="290" cy="252" r="22" fill="#FFF3C4" opacity="0.16"/><line x1="790" y1="0" x2="790" y2="150" stroke="#e8c772" stroke-width="2" opacity="0.7"/>
+          <path d="M768 182 Q790 142 812 182 L806 216 L774 216Z" fill="#e8c772" opacity="0.22" stroke="#e8c772" stroke-width="2"/>
+          <ellipse cx="790" cy="192" rx="8" ry="12" fill="#FFF3C4" opacity="0.88"/>
+          <circle cx="790" cy="192" r="22" fill="#FFF3C4" opacity="0.16"/><line x1="920" y1="0" x2="920" y2="210" stroke="#e8c772" stroke-width="2" opacity="0.7"/>
+          <path d="M898 242 Q920 202 942 242 L936 276 L904 276Z" fill="#e8c772" opacity="0.22" stroke="#e8c772" stroke-width="2"/>
+          <ellipse cx="920" cy="252" rx="8" ry="12" fill="#FFF3C4" opacity="0.88"/>
+          <circle cx="920" cy="252" r="22" fill="#FFF3C4" opacity="0.16"/>
+    </g>
+
+  <!-- Outer double ornamental frame -->
+  <rect x="38" y="38" width="1004" height="1274" rx="28" fill="none" stroke="url(#goldGrad)" stroke-width="3"/>
+  <rect x="56" y="56" width="968" height="1238" rx="20" fill="none" stroke="#e8c772" stroke-width="1.2" opacity="0.6" stroke-dasharray="6 6"/>
+
+  <!-- Corner lotus flourishes -->
+  <g transform="translate(64 64) rotate(0)">
+    <path d="M0 0 C22 10 38 28 48 56 C24 44 10 26 0 0Z" fill="#faecc222" stroke="#e8c772" stroke-width="1.6"/>
+    <path d="M0 0 C26 0 46 8 64 26 C40 28 20 18 0 0Z" fill="#faecc222" opacity="0.72" stroke="#e8c772" stroke-width="1.2"/>
+    <path d="M0 0 C0 26 8 46 26 64 C28 40 18 20 0 0Z" fill="#faecc222" opacity="0.72" stroke="#e8c772" stroke-width="1.2"/>
+    <circle cx="14" cy="14" r="5" fill="#e8c772" opacity="0.85"/>
+  </g>
+  <g transform="translate(1016 64) rotate(90)">
+    <path d="M0 0 C22 10 38 28 48 56 C24 44 10 26 0 0Z" fill="#faecc222" stroke="#e8c772" stroke-width="1.6"/>
+    <path d="M0 0 C26 0 46 8 64 26 C40 28 20 18 0 0Z" fill="#faecc222" opacity="0.72" stroke="#e8c772" stroke-width="1.2"/>
+    <path d="M0 0 C0 26 8 46 26 64 C28 40 18 20 0 0Z" fill="#faecc222" opacity="0.72" stroke="#e8c772" stroke-width="1.2"/>
+    <circle cx="14" cy="14" r="5" fill="#e8c772" opacity="0.85"/>
+  </g>
+  <g transform="translate(1016 1286) rotate(180)">
+    <path d="M0 0 C22 10 38 28 48 56 C24 44 10 26 0 0Z" fill="#faecc222" stroke="#e8c772" stroke-width="1.6"/>
+    <path d="M0 0 C26 0 46 8 64 26 C40 28 20 18 0 0Z" fill="#faecc222" opacity="0.72" stroke="#e8c772" stroke-width="1.2"/>
+    <path d="M0 0 C0 26 8 46 26 64 C28 40 18 20 0 0Z" fill="#faecc222" opacity="0.72" stroke="#e8c772" stroke-width="1.2"/>
+    <circle cx="14" cy="14" r="5" fill="#e8c772" opacity="0.85"/>
+  </g>
+  <g transform="translate(64 1286) rotate(270)">
+    <path d="M0 0 C22 10 38 28 48 56 C24 44 10 26 0 0Z" fill="#faecc222" stroke="#e8c772" stroke-width="1.6"/>
+    <path d="M0 0 C26 0 46 8 64 26 C40 28 20 18 0 0Z" fill="#faecc222" opacity="0.72" stroke="#e8c772" stroke-width="1.2"/>
+    <path d="M0 0 C0 26 8 46 26 64 C28 40 18 20 0 0Z" fill="#faecc222" opacity="0.72" stroke="#e8c772" stroke-width="1.2"/>
+    <circle cx="14" cy="14" r="5" fill="#e8c772" opacity="0.85"/>
+  </g>
+
+  <!-- Mughal Scalloped Arch Panel -->
+  <path d="M130 1190 L130 430 Q130 300 260 250 Q380 205 540 120 Q700 205 820 250 Q950 300 950 430 L950 1190 Z" fill="#073226" stroke="url(#goldGrad)" stroke-width="4.5"/>
+  <path d="M150 1170 L150 438 Q150 318 274 270 Q392 224 540 144 Q688 224 806 270 Q930 318 930 438 L930 1170 Z" fill="none" stroke="#e8c772" stroke-width="1.4" opacity="0.65"/>
+
+  
+
+  <!-- Monogram Medallion -->
+  <circle cx="540" cy="378" r="62" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+  <circle cx="540" cy="378" r="52" fill="none" stroke="#e8c772" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="540" y="392" text-anchor="middle" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#e8c772" letter-spacing="4">R&amp;K</text>
+
+  <!-- Eyebrow -->
+  <text x="540" y="492" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#e8c772" letter-spacing="7">SANGEET BY THE LAKE</text>
+  <line x1="390" y1="518" x2="690" y2="518" stroke="#e8c772" stroke-width="1.2" opacity="0.6"/>
+
+  <!-- Couple Names -->
+  <text x="540" y="628" text-anchor="middle" font-family="Georgia, serif" font-size="94" font-weight="700" fill="#fdf8eb">Starlit</text>
+  <text x="540" y="704" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="56" fill="#e8c772">and</text>
+  <text x="540" y="808" text-anchor="middle" font-family="Georgia, serif" font-size="94" font-weight="700" fill="#fdf8eb">Rhythms</text>
+
+  <!-- Ornamental center diamond -->
+  <line x1="310" y1="868" x2="495" y2="868" stroke="#e8c772" stroke-width="1.5" opacity="0.7"/>
+  <polygon points="540,852 556,868 540,884 524,868" fill="#e8c772"/>
+  <line x1="585" y1="868" x2="770" y2="868" stroke="#e8c772" stroke-width="1.5" opacity="0.7"/>
+
+  <!-- Date & Venue -->
+  <text x="540" y="948" text-anchor="middle" font-family="Georgia, serif" font-size="36" font-weight="700" fill="#fdf8eb" letter-spacing="3">23 NOVEMBER · 7:30 PM</text>
+  <text x="540" y="1002" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#e8c772" letter-spacing="4">THE LANTERN TERRACE</text>
+
+  <!-- Badge Pill -->
+  <rect x="330" y="1044" width="420" height="52" rx="26" fill="#e8c772" fill-opacity="0.14" stroke="#e8c772" stroke-width="1.4"/>
+  <text x="540" y="1077" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#fdf8eb" letter-spacing="3">DRESS: EMERALD &amp; GOLD</text>
+
+  <!-- Footer Note -->
+  <text x="540" y="1142" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="24" fill="#fdf8eb" opacity="0.82">Cocktails, live sufi melodies & dancing under the stars.</text>
+</svg>
