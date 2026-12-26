@@ -185,6 +185,82 @@ app.use(cors({
     credentials: true,
 }));
 app.use(express.json({ limit: '100kb' }));
+const palaceSlug = 'aarav-meera';
+const palaceReply = z.object({
+    id: z.string().regex(/^[a-f0-9]{32}$/),
+    name: z.string().trim().min(1).max(80),
+    coming: z.boolean(),
+    guests: z.number().int().min(0).max(6),
+    celebrations: z.array(z.string().trim().min(1).max(40)).max(10),
+    meal: z.string().trim().max(40),
+    note: z.string().trim().max(600),
+});
+function palaceShared(store) {
+    return {
+        blessings: store.lakePalace?.blessings ?? 0,
+        wall: store.lakePalace?.wall ?? [],
+        lamps: store.rsvps.filter(r => r.weddingSlug === palaceSlug && r.attending === 'yes').length,
+    };
+}
+app.get('/api/p4/shared', (_req, res) => {
+    res.json(palaceShared(ensureStore()));
+});
+app.post('/api/p4/reply', (req, res) => {
+    const parsed = palaceReply.safeParse(req.body);
+    if (!parsed.success) {
+        res.status(400).json({ error: 'Invalid reply' });
+        return;
+    }
+    const input = parsed.data;
+    const store = ensureStore();
+    const now = new Date().toISOString();
+    const previous = store.rsvps.find(r => r.weddingSlug === palaceSlug && r.editToken === input.id);
+    const record = {
+        id: previous?.id ?? crypto.randomUUID(),
+        weddingSlug: palaceSlug,
+        confirmationCode: previous?.confirmationCode ?? `AM-2027-${crypto.randomInt(1000, 10000)}`,
+        editToken: input.id,
+        name: input.name, phone: '', phoneNormalized: '',
+        attending: input.coming ? 'yes' : 'no',
+        guests: input.coming ? Math.max(1, input.guests) : 0,
+        functions: input.coming ? input.celebrations.map(c => c.toLowerCase()) : [],
+        dietaryNotes: input.coming ? input.meal : '',
+        message: input.note, isPublicWish: false,
+        familySide: 'both', language: 'en', source: 'web',
+        createdAt: previous?.createdAt ?? now, updatedAt: now,
+    };
+    if (previous)
+        Object.assign(previous, record);
+    else
+        store.rsvps.unshift(record);
+    writeStore(store);
+    res.json(palaceShared(store));
+});
+app.post('/api/p4/wish', (req, res) => {
+    const wish = z.string().trim().min(1).max(140).safeParse(req.body?.text);
+    if (!wish.success) {
+        res.status(400).json({ error: 'Invalid wish' });
+        return;
+    }
+    const store = ensureStore();
+    const palace = store.lakePalace ??= { blessings: 0, wall: [] };
+    palace.wall.unshift(wish.data);
+    palace.wall.length = Math.min(12, palace.wall.length);
+    writeStore(store);
+    res.json(palaceShared(store));
+});
+app.post('/api/p4/blessings', (req, res) => {
+    const count = z.number().int().positive().safeParse(req.body?.count);
+    if (!count.success) {
+        res.status(400).json({ error: 'Invalid count' });
+        return;
+    }
+    const store = ensureStore();
+    const palace = store.lakePalace ??= { blessings: 0, wall: [] };
+    palace.blessings += Math.min(60, count.data);
+    writeStore(store);
+    res.json(palaceShared(store));
+});
 // Health check
 app.get('/api/health', (_req, res) => {
     const store = ensureStore();
