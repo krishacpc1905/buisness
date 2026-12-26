@@ -1,0 +1,29 @@
+{
+  "name": "wedding-p5",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "start": "node server/index.mjs",
+    "textures": "node tools/textures.mjs",
+    "photos": "node tools/photos.mjs",
+    "replies": "node tools/replies.mjs"
+  },
+  "dependencies": {
+    "@fontsource/manjari": "^6.0.0",
+    "@fontsource/young-serif": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "opentype.js": "^2.0.2",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "young-serif-woff": "npm:@fontsource/young-serif@^5.3.1"
+  }
+}
