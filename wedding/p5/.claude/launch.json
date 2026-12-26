@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "p5", "runtimeExecutable": "npm.cmd", "runtimeArgs": ["--prefix", "E:/buisness/wedding/p5", "run", "dev"], "port": 5177 }
+  ]
+}
