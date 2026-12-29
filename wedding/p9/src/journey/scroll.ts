@@ -25,7 +25,7 @@ export function createScroll(sections: HTMLElement[]) {
     return tops[index] + (journey - index) * (tops[index + 1] - tops[index]);
   };
 
-  let gliding = 0, walking = false;
+  let gliding = 0, walking = false, goal = 0;
   let taken: () => void = () => undefined;
   const stop = () => { cancelAnimationFrame(gliding); walking = false; };
   const SCROLLS = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
@@ -41,6 +41,8 @@ export function createScroll(sections: HTMLElement[]) {
   return {
     read, stop,
     get walking() { return walking; },
+    /** Where the walk that is under way will end. */
+    get goal() { return walking ? goal : undefined; },
     /** Hears when the guest starts to scroll. */
     onTaken(heard: () => void) { taken = heard; },
     jump(journey: number) { stop(); window.scrollTo(0, place(journey)); },
@@ -49,6 +51,7 @@ export function createScroll(sections: HTMLElement[]) {
       stop();
       const from = read(), a = place(from), start = performance.now(), soft = Math.min(0.3, 2.2 / seconds);
       walking = true;
+      goal = journey;
       const step = (now: number) => {
         const t = Math.min(1, (now - start) / (seconds * 1000));
         // Speed rises over the first part, stays, and falls over the last.

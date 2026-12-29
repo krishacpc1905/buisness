@@ -165,20 +165,25 @@ export class Sound {
   }
 
   /** A lamp catching fire. */
-  flame() {
+  flame() { this.#puff(600, 2600, 0.09, 0.06, 0.42); }
+
+  /** Stiff paper sliding off a stack. */
+  card() { this.#puff(1500, 5200, 0.12, 0.09, 0.3); }
+
+  #puff(from: number, to: number, volume: number, rise: number, long: number) {
     const context = this.#context;
     if (!context || !this.on) return;
     const now = context.currentTime, source = context.createBufferSource(), band = context.createBiquadFilter(), gain = context.createGain();
     source.buffer = this.#noise!;
     band.type = 'bandpass';
-    band.frequency.setValueAtTime(600, now);
-    band.frequency.exponentialRampToValueAtTime(2600, now + 0.25);
+    band.frequency.setValueAtTime(from, now);
+    band.frequency.exponentialRampToValueAtTime(to, now + long * 0.6);
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.09, now + 0.06);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+    gain.gain.exponentialRampToValueAtTime(volume, now + rise);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + long);
     source.connect(band).connect(gain).connect(this.#out!);
     source.start(now, Math.random() * 3);
-    source.stop(now + 0.5);
+    source.stop(now + long + 0.1);
   }
 
   #ring(partials: number[][], attack: number) {

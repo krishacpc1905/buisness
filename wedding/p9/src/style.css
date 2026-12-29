@@ -290,10 +290,6 @@ button:disabled { cursor: default; }
 .sheet .title { color: var(--kumkum); }
 .sheet .text { margin-top: 0.25rem; }
 .sheet > .ways, .thanks > .ways { margin-top: 0.875rem; }
-.facts { display: grid; grid-template-columns: auto 1fr; gap: 0.1875rem 1rem; margin-top: 0.75rem; font-size: 1.125rem; line-height: 1.3; }
-.facts dt { font-weight: 600; }
-.map { height: clamp(9rem, 26vh, 15rem); margin-top: 0.75rem; background: #e9c97c; border: 2px solid var(--kumkum); }
-.map iframe { display: block; width: 100%; height: 100%; border: 0; }
 .done { inset: auto auto 40% 50%; translate: -50% 0; font: 400 2rem/1 var(--display); text-align: center; }
 
 .contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1rem; padding: 0.875rem 0 0; border-top: 2px solid var(--kumkum); list-style: none; }
@@ -309,37 +305,91 @@ button:disabled { cursor: default; }
   .sheet.done { inset: auto auto 45% 50%; width: auto; }
 }
 
-/* The invitation. Its two doors carry the mandir in print, and open outward. */
+/* The invitation and, behind it, a card for each celebration: one stack of printed paper. */
 .card {
-  --open: 0;
+  /* Room for the buttons in the corners above it, and for the feet of the cards below it. */
+  --head: calc(4.25rem + env(safe-area-inset-top));
+  --feet: 1.5rem;
   position: absolute;
   left: 50%;
-  top: calc((100% - var(--above) + 3.75rem + env(safe-area-inset-top)) / 2);
-  height: min(100% - var(--above) - 4.75rem - env(safe-area-inset-top), 42rem);
+  top: calc((100% - var(--above) - var(--feet) + var(--head)) / 2);
+  height: min(100% - var(--above) - var(--feet) - var(--head), 42rem);
   width: min(100% - 2.75rem, 28rem);
-  perspective: 110rem;
-  color: var(--kumkum);
   transform: translate(-50%, calc(-50% + 110vh));
   visibility: hidden;
   transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 1.1s;
 }
 .card.on { transform: translate(-50%, -50%); visibility: visible; transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s; }
+/* The cards below show their feet, a little askew, as a stack of real paper does. */
+.leaf {
+  --deep: 0;
+  --way: 1;
+  --paper: var(--haldi);
+  --paper-light: var(--haldi-light);
+  --ink: var(--kumkum);
+  --words: var(--kumkum-deep);
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+  cursor: pointer;
+  translate: 0 calc(var(--deep) * 0.8rem);
+  rotate: calc(min(var(--deep), 1) * var(--way) * 1.1deg);
+  scale: calc(1 - var(--deep) * 0.022);
+  /* It springs up into its place when the card above it has gone. */
+  transition: translate 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.08s, rotate 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.08s, scale 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.08s, visibility 0s;
+}
+/* The pop: up towards the guest at once, and then away over the side, turning as it goes. */
+.leaf.gone {
+  translate: calc(var(--way) * (50vw + 135%)) -34vh;
+  rotate: calc(var(--way) * 32deg);
+  scale: 1.16;
+  visibility: hidden;
+  pointer-events: none;
+  transition: scale 0.32s cubic-bezier(0.2, 1.6, 0.5, 1), translate 0.85s cubic-bezier(0.55, -0.12, 0.7, 0.5), rotate 0.85s cubic-bezier(0.55, -0.25, 0.7, 0.6), visibility 0s 0.85s;
+}
+/* A card that is called back lands on the stack. */
+.leaf.back { transition: translate 0.75s cubic-bezier(0.2, 0.75, 0.25, 1), rotate 0.75s cubic-bezier(0.2, 0.75, 0.25, 1), scale 0.75s cubic-bezier(0.5, 0, 0.3, 1), visibility 0s; }
+.leaf.haldi { --paper: #ff9f2a; --paper-light: #ffbb52; }
+.leaf.mehendi { --paper: #a9bf52; --paper-light: #c6d57a; --ink: #24451b; --words: #1a3213; }
+.leaf.sangeet { --paper: #b0195b; --paper-light: #cb2f71; --ink: #ffdc7a; --words: #fff0cf; }
+.leaf.pheras { --paper: #8f101c; --paper-light: #b01c29; --ink: #ffcf5a; --words: #ffeac0; }
+.leaf.reception { --paper: #16224f; --paper-light: #26377a; --ink: #ffcf6a; --words: #f6e7c4; }
 .paper {
   height: 100%;
   overflow-y: auto;
-  overscroll-behavior: contain;
   scrollbar-width: none;
-  background: radial-gradient(circle at 50% 30%, var(--haldi-light), var(--haldi) 75%);
-  outline: 2px solid var(--kumkum);
+  background: radial-gradient(circle at 50% 30%, var(--paper-light), var(--paper) 75%);
+  outline: 2px solid var(--ink);
   outline-offset: -0.625rem;
   user-select: text;
   -webkit-user-select: text;
 }
 .page { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: clamp(1.125rem, 3vh, 1.75rem) 1.5rem; text-align: center; }
-.mark { width: clamp(4rem, 13vh, 8rem); height: auto; }
+.leaf .chip { padding-inline: 0.875rem; border-color: var(--ink); }
+.leaf:is(.mehendi, .sangeet, .pheras, .reception) .chip { background: var(--ink); color: var(--paper); }
+.leaf .title { font-size: min(clamp(2.5rem, 11vw, 3.375rem), 8vh); line-height: 0.95; }
+.line { max-width: 21rem; margin-top: clamp(0.375rem, 1.4vh, 0.75rem); color: var(--words); font-size: 1.1875rem; line-height: 1.35; text-wrap: balance; }
+.hint { margin-top: clamp(0.5rem, 1.6vh, 0.875rem); color: var(--words); }
+/* What a guest needs to know, set in two columns that meet in the middle of the card. */
+.facts { display: grid; grid-template-columns: auto auto; gap: 0.25rem 1rem; margin-top: clamp(0.75rem, 2.6vh, 1.5rem); padding-block: clamp(0.5rem, 1.8vh, 1rem); border-block: 2px solid var(--ink); color: var(--words); font-size: 1.1875rem; line-height: 1.3; text-align: left; }
+.facts dt { font-weight: 600; text-align: right; }
+.facts dd { text-wrap: balance; }
+.leaf:not(.main) .mark { width: clamp(4.5rem, 17vh, 9rem); margin-bottom: clamp(0.25rem, 1.4vh, 0.75rem); }
+.venue .page { justify-content: flex-start; }
+.map { flex: 1 1 9rem; width: 100%; min-height: 7rem; margin-top: 0.75rem; background: #e9c97c; border: 2px solid var(--ink); }
+.map iframe { display: block; width: 100%; height: 100%; border: 0; }
+.venue .contact .chip { padding-inline: 0.25rem; font-size: 0.9375rem; }
+.venue .contacts { width: 100%; margin-top: 0.75rem; padding-top: 0.625rem; }
+
+/* On a wide screen nothing stands above the stack. */
+@media (min-width: 48rem) { .card { --head: 1.25rem; } }
+
+/* The invitation itself. Its two doors carry the mandir in print, and open outward. */
+.main { --open: 0; perspective: 110rem; }
+.mark { flex: none; width: clamp(4rem, 12vh, 8rem); height: auto; }
 .shlok { font: 400 1.5rem/1.2 var(--display); margin: 0.125rem 0 clamp(0.25rem, 1.2vh, 0.75rem); }
 .ask { max-width: 20rem; font-size: 1.125rem; line-height: 1.35; text-wrap: balance; color: var(--kumkum-deep); }
-.couple { margin: clamp(0.375rem, 1.4vh, 0.75rem) 0 clamp(0.375rem, 1.4vh, 0.875rem); font: 400 min(clamp(3.25rem, 15vw, 4.75rem), 9.5vh)/0.86 var(--display); }
+.couple { margin: clamp(0.375rem, 1.4vh, 0.75rem) 0 clamp(0.375rem, 1.4vh, 0.875rem); font: 400 min(clamp(3.25rem, 15vw, 4.75rem), 9.2vh)/0.86 var(--display); }
 .couple span { display: block; }
 .couple .and { font-size: 0.55em; line-height: 0.95; }
 .when { font: 400 1.75rem/1.05 var(--display); }
@@ -366,7 +416,8 @@ button:disabled { cursor: default; }
 
 /* Under the numbers of the countdown. */
 .unit { position: absolute; left: 0; top: 0; color: #ffe2a0; font: 400 clamp(1.375rem, 3vw, 2.25rem)/1 var(--display); text-shadow: 0 1px 8px #000, 0 0 2px #000; opacity: 0; transition: opacity 0.6s; pointer-events: none; }
-.unit.on { opacity: 1; }
+.unit.on { opacity: 1; will-change: transform; }
+.unit.first { position: fixed; opacity: 0.01; }
 
 /* The photographs. */
 .plate {
@@ -463,11 +514,17 @@ button:disabled { cursor: default; }
   .sheet .title { font-size: 2.25rem; }
   .sheet.done { inset: auto auto 40% 50%; width: auto; }
   .reply-form > .strong { position: static; box-shadow: none; }
-  /* The card is wide here, with the names beside the blessing. */
-  .card { width: min(100% - 2.75rem, 44rem); }
-  .page { display: block; columns: 2; column-gap: 1.5rem; padding: 1.25rem 1.5rem; }
+  /* The cards are wide here, with the names beside the blessing. */
+  .card { --head: 0.75rem; width: min(100% - 2.75rem, 39rem); }
+  .paper { display: grid; grid-template-columns: minmax(0, 1fr); align-items: safe center; }
+  .page, .venue .page { display: block; min-height: 0; columns: 2; column-gap: 1.5rem; padding: 1.25rem 1.5rem; }
   .page > * { margin-inline: auto; break-inside: avoid; }
   .mark { display: block; width: 6rem; }
+  .leaf .title { font-size: 2.25rem; }
+  .facts { width: max-content; max-width: 100%; margin-top: 0; }
+  .leaf:not(.main, .venue) .facts { break-before: column; }
+  .map { min-height: 0; height: 6.75rem; }
+  .venue .contacts { break-before: column; margin-top: 0; padding-top: 0; border: 0; }
   .couple { break-before: column; margin-top: 0; font-size: 2.75rem; }
   .back { font-size: 0; }
   .plate { bottom: calc(var(--foot) + 3.5rem); font-size: 1.625rem; }

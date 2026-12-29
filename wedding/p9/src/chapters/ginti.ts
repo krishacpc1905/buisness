@@ -21,14 +21,17 @@ const GROUPS = [['days', 3], ['hours', 2], ['minutes', 2], ['seconds', 2]] as co
 export const ginti: Chapter = {
   id: 'ginti',
   title: 'The countdown',
-  screens: 5,
+  screens: 7,
   camera: [
-    { at: 0.05, position: [35, 8, 41], lookAt: [0, 14, 8], narrow: { position: [36, 8, 42], lookAt: [0, 10, 8] } },
-    { at: 0.32, position: [58, 6.4, 27], lookAt: [6, 13, -2] },
-    { at: 0.56, position: [61.4, 6, 2.2], lookAt: [30, 6.7, 0], narrow: { position: [63, 6, 0.6], lookAt: [30, 6.6, 0] } },
-    { at: 0.84, position: [60.6, 5.9, 0], lookAt: [30, 6.8, 0], narrow: { position: [62.4, 6, 0], lookAt: [30, 6.7, 0] } },
+    // Down the side stair, out over the ghat, and round to look back at the mandir with its first lamps.
+    { at: 0.09, position: [25, 9.2, -1], lookAt: [60, 6.8, 1] },
+    { at: 0.21, position: [40, 8, 2], lookAt: [58, 6.8, 17] },
+    { at: 0.32, position: [52.5, 7, 13], lookAt: [51, 8, 40] },
+    { at: 0.45, position: [58.6, 6.4, 21], lookAt: [6, 13, -2], narrow: { position: [62, 6.6, 24], lookAt: [6, 12, -2] } },
+    { at: 0.64, position: [61.4, 6, 2.2], lookAt: [30, 6.7, 0], narrow: { position: [63, 6, 0.6], lookAt: [30, 6.6, 0] } },
+    { at: 0.87, position: [60.6, 5.9, 0], lookAt: [30, 6.8, 0], narrow: { position: [62.4, 6, 0], lookAt: [30, 6.7, 0] } },
   ],
-  stops: [{ at: 0.66, label: 'See the countdown', walk: 13 }],
+  stops: [{ at: 0.73, label: 'See the countdown', walk: 17 }],
   build({ group, pin, camera, shift, narrow, sound, lamps }) {
     // All those flames together light the steps they stand on.
     const lights = [-4.6, 4.6].map((z) => lamps.add(new Vector3(EDGE.x + 12.4, 6.2, z), '#ff9a48', 13));
@@ -64,8 +67,12 @@ export const ginti: Chapter = {
       bowls.instanceMatrix.needsUpdate = true;
       bowls.computeBoundingSphere();
     };
-    const words = caption(pin, 'high', [['title', `Until ${wedding.countName}`], ['text', `${weekday}, ${longDate}`]], 0.4, 0.92);
+    const words = caption(pin, 'high', [['title', `Until ${wedding.countName}`], ['text', `${weekday}, ${longDate}`]], 0.52, 0.93);
     const names = GROUPS.map(([name]) => { const label = el('span', 'unit', name); pin.append(label); return label; });
+    // A browser takes a moment over the first soft shadow it draws under words. That moment is spent here, during the opening.
+    const first = el('span', 'unit first', 'days');
+    document.body.append(first);
+    setTimeout(() => first.remove(), 1500);
     const clock = el('p', 'hidden');
     clock.setAttribute('role', 'timer');
     pin.append(clock);
@@ -76,16 +83,16 @@ export const ginti: Chapter = {
     return ({ p, dt }) => {
       if (upright !== narrow()) lay(narrow());
       words(p);
-      const on = p > 0.42 && p < 0.92, left = Math.max(0, moment - Date.now()), s = Math.floor(left / 1000);
+      const on = p > 0.54 && p < 0.93, left = Math.max(0, moment - Date.now()), s = Math.floor(left / 1000);
       // A window between upright and wide steps back until all nine numerals fit.
-      if (!narrow()) shift.x += Math.max(0, 1.62 - camera.aspect) * 11 * ramp(0.32, 0.56, p) * (1 - ramp(0.84, 1, p));
+      if (!narrow()) shift.x += Math.max(0, 1.62 - camera.aspect) * 11 * ramp(0.45, 0.64, p) * (1 - ramp(0.87, 1, p));
       const text = [String(Math.min(999, Math.floor(s / 86400))).padStart(3, '0'), ...[Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].map((v) => String(v).padStart(2, '0'))].join('');
       if (on && text !== shown && shown) sound.flame();
       shown = on ? text : '';
-      const wave = ramp(0.4, 0.62, p) * 1.25;
+      const wave = ramp(0.52, 0.7, p) * 1.25;
       for (const light of lights) light.intensity = 26 * Math.min(1, wave) * (1 - ramp(0.98, 1.25, p));
       for (let i = 0; i < total; i++) {
-        const wanted = p > 0.36 && p < 1.35 && DIGITS[Number(text[Math.floor(i / lampsEach)])][i % lampsEach] === '1' && (i % lampsEach) / 90 + Math.floor(i / lampsEach) / 12 < wave ? 1 : 0;
+        const wanted = p > 0.48 && p < 1.35 && DIGITS[Number(text[Math.floor(i / lampsEach)])][i % lampsEach] === '1' && (i % lampsEach) / 90 + Math.floor(i / lampsEach) / 12 < wave ? 1 : 0;
         if (Math.abs(now[i] - wanted) > 0.002) { now[i] = ease(now[i], wanted, wanted ? 9 : 6, dt); fire.setLit(i, now[i] < 0.004 ? 0 : now[i]); }
       }
       names.forEach((label, g) => {

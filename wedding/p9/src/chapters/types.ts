@@ -47,6 +47,8 @@ export interface Stage {
   opening: { value: number };
   /** Anything put here is waited for before the Go button works. */
   waitFor: (thing: Promise<unknown>) => void;
+  /** Goes on to the next stop, as the guide's button does. */
+  onward: () => void;
   /** Starts the walk with the guide, from the river to the Ram Darbar and on to the invitation. */
   begin: () => void;
   /** Glides to a point in a chapter. */
@@ -56,6 +58,8 @@ export interface Stage {
 export interface Moment {
   /** Progress through the chapter. Below 0 before it starts, above 1 after it ends. */
   p: number;
+  /** Where the walk that is under way will end, measured like `p`. */
+  goal?: number;
   /** Seconds since the last frame. */
   dt: number;
   /** Seconds since the page opened. */
@@ -67,7 +71,7 @@ export interface Moment {
 export interface Stop {
   at: number;
   label: string;
-  /** Seconds of walking to get here from the stop before. */
+  /** Seconds of walking to get here from the stop before. Under two it is a step, not a walk, and there is nothing to pause. */
   walk: number;
   /** With the guide, the walk goes on by itself after this many seconds. */
   stay?: number;

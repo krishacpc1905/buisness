@@ -5,7 +5,7 @@ import { WALL } from './mandir.ts';
 import { EDGE, FLOOR, GHAT, TERRACE } from './plan.ts';
 
 /** All the oil lamps of the riverside: some burn every evening, and thousands more once the guest has replied. */
-export function createFeast(scene: Scene, phone: boolean) {
+export function createFeast(scene: Scene, phone: boolean, towers: [x: number, z: number][]) {
   const r = random(77), evening: Vector3[] = [], night: Vector3[] = [];
   // On the mandir: the foot of its walls, its railings and its eaves.
   WALL.forEach(([ax, az], i) => {
@@ -15,7 +15,7 @@ export function createFeast(scene: Scene, phone: boolean) {
       for (let s = gap / 2; s < long; s += gap) evening.push(new Vector3(ax + ((bx - ax) * s) / long + nx * side * out, y, az + ((bz - az) * s) / long + nz * side * out));
     }
   });
-  for (const x of [-7.8, 7.8]) for (const p of towerLamps()) evening.push(new Vector3(p.x + x, p.y + TERRACE, p.z + 47));
+  for (const [x, z] of towers) for (const p of towerLamps()) evening.push(new Vector3(p.x + x, p.y + TERRACE, p.z + z));
   // Along the steps. Where the countdown is written, the steps stay free.
   const row = (list: Vector3[], out: number, gap: number) => {
     const long = EDGE.z - EDGE.back + EDGE.x - EDGE.side, n = Math.round(long / gap);

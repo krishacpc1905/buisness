@@ -30,7 +30,7 @@ Each one is an `<article class="site">` in `index.html`, with its picture, name,
 
 | Website | Where it opens |
 |---|---|
-| Written in the stars (p8), The rain house (p5), The lake palace (p4), Marigold press (p7), Royal velvet (p1) | Their own addresses on Vercel |
+| The Ram Darbar (p9), Written in the stars (p8), The rain house (p5), The lake palace (p4), Marigold press (p7), Royal velvet (p1) | Their own addresses on Vercel |
 | Emerald palace (p2), Blush lotus (p3) | Copies in `sites/`, because they have no address of their own |
 
 After a change in p2 or p3, make its copy again:
@@ -59,7 +59,7 @@ If the pictures of the websites change, take a new picture of the fan for `image
 
 ## Scrolling
 
-The "Scrolling" part of `script.js` moves things to match how far the page is scrolled: the background goes from dark to light, the large heart moves slower than the page and the glass cards faster, and "Seven to try" stays in place for one screen while its cards turn over. If you change `--light`, `--dark` or `--middle`, check that text still reads well halfway: the steps at 36%, 48% and 90% in `place` belong to these colors.
+The "Scrolling" part of `script.js` moves things to match how far the page is scrolled: the background goes from dark to light, the large heart moves slower than the page and the glass cards faster, and "Eight to try" stays in place for one screen while its cards turn over. If you change `--light`, `--dark` or `--middle`, check that text still reads well halfway: the steps at 36%, 48% and 90% in `place` belong to these colors.
 
 ## Buttons, links and cards
 

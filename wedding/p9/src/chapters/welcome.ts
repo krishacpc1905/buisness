@@ -3,6 +3,7 @@ import { button, el, show } from '../ui/page.ts';
 import { longDate, names, wedding, weekday } from '../wedding.ts';
 import { LampWriting } from '../world/lampwriting.ts';
 import { NOT_IN_MIRROR } from '../world/water.ts';
+import { patrika } from './patrika.ts';
 import type { Chapter } from './types.ts';
 
 /** Seconds: the lamps write, the words stay, the lamps leave, the sun comes up, and the button is there. */
@@ -36,7 +37,7 @@ export const welcome: Chapter = {
     reveal.append(el('p', 'lead', `The ${wedding.family} family invites you to the wedding of`), el('p', 'names', names), el('p', 'lead', `${weekday}, ${longDate}, in ${wedding.venue.area}`));
     const go = button('go', 'Go', () => { sound.toggle(true); sound.bell(1.1, 0.9); begin(); });
     go.setAttribute('aria-label', 'Go: walk into the mandir');
-    const skip = button('quiet', 'Skip to the invitation', () => travel('patrika', 0.62));
+    const skip = button('quiet', 'Skip to the invitation', () => travel('patrika', patrika.stops[0].at));
     reveal.append(go, skip);
     pin.append(heading, reveal);
     show(reveal, false);
