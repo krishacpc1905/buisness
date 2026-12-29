@@ -1,0 +1,39 @@
+@import '@fontsource-variable/kalnia/wght.css';
+@import '@fontsource/alegreya-sans/latin-400.css';
+@import '@fontsource/alegreya-sans/latin-ext-400.css';
+@import '@fontsource/alegreya-sans/latin-700.css';
+@import '@fontsource/gotu/devanagari-400.css';
+@import '@fontsource/tiro-devanagari-hindi/devanagari-400.css';
+
+:root {
+  --night: #0a1233; --navy: #142354; --dusk: #33457f; --silver: #b4bfda; --pearl: #f5f2ee; --earth: #efedee; --ink: #17235a;
+  /* What a section sets for itself: the ground it stands on, its words, its headings, and its fine lines. */
+  --ground: var(--night); --words: #dfe4f2; --loud: var(--pearl); --fine: #8492bd;
+  --show: 'Kalnia Variable', 'Gotu', Georgia, serif;
+  --read: 'Alegreya Sans', 'Tiro Devanagari Hindi', system-ui, sans-serif;
+}
+:root:lang(hi) { --show: 'Gotu', 'Kalnia Variable', serif; --read: 'Tiro Devanagari Hindi', 'Alegreya Sans', serif; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--night); color: var(--words); font: 400 1.25rem/1.48 var(--read); -webkit-font-smoothing: antialiased; }
+:root:lang(hi) body { font-size: 1.15rem; line-height: 1.62; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--show); font-weight: 340; line-height: 1.14; color: var(--loud); text-wrap: balance; }
+:root:lang(hi) :is(h1, h2, h3, h4) { font-weight: 400; line-height: 1.4; }
+p, dl, dd, ul, ol, figure, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+ul, ol { list-style: none; }
+p { text-wrap: pretty; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--loud); outline-offset: 4px; border-radius: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.earth { --ground: var(--earth); --words: var(--ink); --loud: var(--ink); --fine: #7f8bb0; }
+
+/* A press covers one edge of a button, as the shadow covers the moon. */
+.press { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: .5em 1.7em; border-radius: 54px; background: var(--pearl); color: var(--ink); font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; box-shadow: inset 0 0 0 0 var(--silver); transition: box-shadow .22s ease-out; }
+@media (hover: hover) { .press:hover { box-shadow: inset 7px 0 0 0 var(--silver); } }
+.press:active, .press[aria-disabled=true] { box-shadow: inset 13px 0 0 0 var(--silver); }
+.press:focus-visible { border-radius: 54px; }
+.link { display: inline-flex; align-items: center; min-height: 44px; color: var(--loud); text-decoration: underline; text-decoration-color: var(--fine); text-decoration-thickness: 1px; text-underline-offset: .28em; text-align: start; }
+.link:hover { text-decoration-color: currentColor; }
+.link[disabled] { opacity: .45; text-decoration: none; cursor: default; }
