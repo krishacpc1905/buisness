@@ -77,7 +77,7 @@ function writeReceipt(reply: Saved) {
     el('p', {}, reply.attending ? (reply.party === 1 ? w.savedOneLine : fill(w.savedYesLine, { n: reply.party })) : w.savedNoLine),
     ...(stamps.length ? [el('ul', { 'aria-label': w.yourEvents }, ...stamps)] : []),
     ...(reply.message ? [el('blockquote', { 'aria-label': w.yourMessage }, reply.message)] : []),
-    el('p', {}, el('small', {}, fill(w.savedAt, { time: format(reply.savedAt, Intl.DateTimeFormat().resolvedOptions().timeZone, info.lang, { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }) }))),
+    ...(info.demo ? [] : [el('p', {}, el('small', {}, fill(w.savedAt, { time: format(reply.savedAt, Intl.DateTimeFormat().resolvedOptions().timeZone, info.lang, { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }) })))]),
     ...(now() > info.closes ? [] : [el('p', {}, change)]),
   );
 }
@@ -111,12 +111,23 @@ async function swap(to: HTMLElement) {
     { opacity: 0, transform: k ? 'translate3d(12px,-9px,0)' : 'translate3d(-10px,8px,0)' }, { opacity: 1, offset: 0.5 }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 220 + i * 90 + k * 110, easing: SETTLE, fill: 'backwards' })));
 }
 
+/** The form gives way to the receipt. */
+async function finish(reply: Saved) {
+  saved = reply;
+  draft.set('form', null);
+  writeReceipt(reply);
+  status.textContent = receipt.querySelector('h3')!.textContent;
+  await swap(receipt);
+  receipt.focus({ preventScroll: true });
+}
+
 async function submit() {
   if (busy) return;
   const fields = check();
   if (fields.length) return goToWrong(fields);
   showWrongs([]);
   const said = answers(), body = { ...said, party: said.attending ? said.party : 0, events: said.attending ? said.events : [], language: info.lang }, sent = JSON.stringify(body);
+  if (info.demo) { busy = true; await finish({ ...said, attending: said.attending === true, party: body.party, events: body.events, revision: 1, savedAt: Date.now() }); busy = false; return; }
   // The same words sent again are the same reply. Only changed words are a new one.
   if (sent !== mine.sent || !mine.revision) remember({ revision: mine.revision + 1, sent });
   busy = true; trouble = undefined; void grow(failed, sayTrouble); label(); status.textContent = info.words.sending;
@@ -125,13 +136,8 @@ async function submit() {
     const answer = await fetch(address(), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...body, key: mine.key, revision: mine.revision }), signal: AbortSignal.timeout(12_000) });
     const back = await answer.json().catch(() => ({}));
     if (answer.ok && back.reply) {
-      saved = back.reply as Saved;
-      remember({ saved: true, revision: Math.max(mine.revision, saved.revision) });
-      draft.set('form', null);
-      writeReceipt(saved);
-      status.textContent = receipt.querySelector('h3')!.textContent;
-      await swap(receipt);
-      receipt.focus({ preventScroll: true });
+      remember({ saved: true, revision: Math.max(mine.revision, back.reply.revision) });
+      await finish(back.reply);
     } else if (answer.status === 422 && back.fields?.length) refused = back.fields;
     else if (answer.status === 403 && back.error === 'closed') { closeReplies(); }
     else trouble = answer.status === 429 ? 'failMany' : 'failServer';
@@ -166,7 +172,7 @@ export function setUpReply() {
   keep.addEventListener('click', () => { draft.set('form', null); void swap(receipt); });
 
   // Someone who has replied sees what the server holds for them. The server is asked only once the guest comes near.
-  if (!mine.saved) return;
+  if (!mine.saved || info.demo) return;
   const near = new IntersectionObserver(async ([entry]) => {
     if (!entry.isIntersecting) return;
     near.disconnect();

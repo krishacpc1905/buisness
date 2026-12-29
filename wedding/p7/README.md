@@ -59,12 +59,11 @@ Run it again to replace it. That also signs everybody out. With `DATABASE_URL` s
 
 **Any server with Node:** `npm run build`, then `npm start`, with a disk that keeps files.
 
-**Vercel:** it keeps no files, so it needs a Postgres database. Set the project's folder to this one and add two settings:
+**Vercel, as a demo:** set the project's folder to this one and deploy. Only the pages go online, with no backend and no hosts' page. The form says that it is a demo, and nothing a visitor writes is sent or saved. `DEMO=1` shows the same thing with `npm run dev`.
 
-- `DATABASE_URL`: the address of the database. Without it the site opens, but every reply is answered with "not saved".
-- `SITE_URL`: the site's address, such as `https://example.com`. Link previews in WhatsApp need it to show the picture.
+**Vercel, with replies:** it keeps no files, so it needs a Postgres database. Add `DATABASE_URL`, the address of the database, to the project's settings and deploy again. The backend and the hosts' page are then included. Make the passcode from your own computer, with the same `DATABASE_URL`.
 
-Then make the passcode from your own computer, with the same `DATABASE_URL`. `npm run build:vercel` shows what will be sent, in `.vercel/output`.
+Link previews show the project's own address. With your own domain, set `SITE_URL`, such as `https://example.com`. `npm run build:vercel` shows what will be sent, in `.vercel/output`.
 
 ## Checks
 

@@ -1,7 +1,7 @@
 import { clock, format, inOrder, longDate, longDay, primaryOf, say, timesOf, venueOf } from '../../content/time.ts';
 import type { Text, Wedding, WeddingEvent } from '../../content/types.ts';
 import { closes } from '../../content/time.ts';
-import { fill, LANGUAGE_NAMES, WORDS } from '../../content/words.ts';
+import { fill, LANGUAGE_NAMES, wordsFor } from '../../content/words.ts';
 import type { Place, Theme } from '../theme.ts';
 
 const h = (text: string | number) => String(text).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -13,8 +13,8 @@ const art = (name: string, size: [number, number], more = '') => `<img src="/art
  * Whatever differs between languages carries data-t (its contents) or data-a (the attributes named),
  * in the same order in every language, so that the page can change language without loading again.
  */
-function body(wedding: Wedding, { lang, here, others }: Place) {
-  const w = WORDS[lang], zone = wedding.timezone;
+function body(wedding: Wedding, { lang, here, others, demo }: Place) {
+  const w = wordsFor(lang, demo), zone = wedding.timezone;
   const t = (text: Text) => h(say(text, lang));
   const names = wedding.couple.map((person) => say(person.name, lang));
   const events = inOrder(wedding), main = primaryOf(wedding), mainTimes = timesOf(main, wedding);
@@ -60,7 +60,7 @@ function body(wedding: Wedding, { lang, here, others }: Place) {
       </li>`;
 
   const data = {
-    slug: wedding.slug, lang, words: w, zone, closes: closes(wedding), maxParty: wedding.rsvp.maxParty, names,
+    slug: wedding.slug, lang, words: w, zone, closes: closes(wedding), maxParty: wedding.rsvp.maxParty, names, demo,
     main: { title: say(main.title, lang), ...mainTimes, time: clock(mainTimes.start, zone, lang), venue: say(venueOf(main, wedding).name, lang), map: venueOf(main, wedding).map },
     ends: Math.max(...events.map((each) => timesOf(each, wedding).end)),
     events: Object.fromEntries(events.map((each) => [each.id, say(each.title, lang)])),

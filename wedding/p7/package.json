@@ -11,7 +11,7 @@
     "check": "tsc --noEmit",
     "test": "node --test --test-reporter=spec tests/*.test.ts",
     "build": "tsc --noEmit && vite build",
-    "build:vercel": "npm run build && node tools/vercel.ts",
+    "build:vercel": "tsc --noEmit && node tools/vercel.ts",
     "start": "node server/node.ts",
     "passcode": "node tools/passcode.ts",
     "art": "node tools/art.ts",

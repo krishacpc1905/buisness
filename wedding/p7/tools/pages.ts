@@ -14,7 +14,7 @@ export const home = (wedding: Wedding, lang: Lang) => `/${wedding.slug}/${lang =
 export interface Page { path: string; lang: Lang; head: string; body: string; root: string }
 
 /** The pages of one wedding, one for each language. `site` is the address it will be at, for the picture in link previews. */
-export function guestPages(wedding: Wedding, site: string): Page[] {
+export function guestPages(wedding: Wedding, site: string, demo = false): Page[] {
   const theme = themes[wedding.theme];
   return wedding.languages.map((lang) => {
     const names = wedding.couple.map((person) => say(person.name, lang)).join(` ${WORDS[lang].weds} `);
@@ -37,7 +37,7 @@ export function guestPages(wedding: Wedding, site: string): Page[] {
     <meta name="twitter:card" content="summary_large_image">
     ${wedding.languages.map((each) => `<link rel="alternate" hreflang="${each}" href="${site}${home(wedding, each)}">`).join('')}
     <script>${FIRST}</script>`,
-      body: theme.body(wedding, { lang, here: path, others: wedding.languages.filter((each) => each !== lang).map((each) => ({ lang: each, href: home(wedding, each) })) }),
+      body: theme.body(wedding, { lang, demo, here: path, others: wedding.languages.filter((each) => each !== lang).map((each) => ({ lang: each, href: home(wedding, each) })) }),
     };
   });
 }

@@ -17,6 +17,8 @@ const site = () => {
   const { SITE_URL, VERCEL_PROJECT_PRODUCTION_URL: vercel } = process.env;
   return SITE_URL ? new URL(SITE_URL).origin : vercel ? `https://${vercel}` : '';
 };
+/** DEMO=1 makes the pages for a site without a backend: the form says that nothing is sent, and there is no page for the hosts. */
+const demo = () => process.env.DEMO === '1';
 /** Stops with a list in words when a record is not complete. */
 function checked(drafts: boolean) {
   const weddings = published(drafts), slugs = weddings.map(({ slug }) => slug);
@@ -42,7 +44,7 @@ export function pages(): Plugin {
           const wedding = path === '/' ? drafts[0] : drafts.find((each) => each.slug === slug);
           if (!wedding) return next();
           if (path === `/${slug}`) { response.writeHead(308, { location: `/${slug}/` }); return void response.end(); }
-          const guest = guestPages(wedding, site()).find((each) => each.path === path) ?? (path === '/' ? guestPages(wedding, site())[0] : undefined);
+          const guest = guestPages(wedding, site(), demo()).find((each) => each.path === path) ?? (path === '/' ? guestPages(wedding, site(), demo())[0] : undefined);
           const page = guest ?? (path === `/${slug}/host/` ? hostPage(wedding) : undefined);
           if (page) return send('text/html; charset=utf-8', await server.transformIndexHtml(request.url!, fillIn(readFileSync(`${folder}${guest ? 'index' : 'host'}.html`, 'utf8'), page)));
           const calendar = calendars(wedding).find((each) => each.path === path);
@@ -56,20 +58,20 @@ export function pages(): Plugin {
       order: 'post',
       async handler(_, bundle) {
         const weddings = checked(false), source = (name: string) => { const file = bundle[name]; if (file?.type !== 'asset') throw new Error(`${name} is missing`); return String(file.source); };
-        const [guest, host] = [source('index.html'), source('host.html')];
+        const guest = source('index.html'), host = demo() ? '' : source('host.html');
         delete bundle['index.html']; delete bundle['host.html'];
         const emit = (fileName: string, text: string | Uint8Array) => this.emitFile({ type: 'asset', fileName: fileName.replace(/^\//, ''), source: text });
         const fonts = (lang: string) => Object.keys(bundle).filter((name) => (lang === 'hi' ? /anek-devanagari-devanagari-wght/ : /caprasimo-latin-400|anek-latin-latin-wght/).test(name) && name.endsWith('.woff2'));
         for (const warning of weddings.flatMap(warnings)) this.warn(warning);
         if (!site()) this.warn('SITE_URL is not set, so WhatsApp and others cannot show the picture in link previews.');
         await Promise.all(weddings.map(async (wedding, i) => {
-          for (const page of guestPages(wedding, site())) {
+          for (const page of guestPages(wedding, site(), demo())) {
             const early = [...fonts(page.lang).map((name) => `<link rel="preload" href="/${name}" as="font" type="font/woff2" crossorigin>`), ...themes[wedding.theme].first.map((src) => `<link rel="preload" href="${src}" as="image" type="image/webp">`)].join('');
             const html = fillIn(guest, page, early);
             emit(`${page.path}index.html`, html);
             if (!i && page.lang === wedding.languages[0]) emit('index.html', html);
           }
-          emit(`${wedding.slug}/host/index.html`, fillIn(host, hostPage(wedding)));
+          if (host) emit(`${wedding.slug}/host/index.html`, fillIn(host, hostPage(wedding)));
           for (const { path, text } of calendars(wedding)) emit(path, text);
           emit(`${wedding.slug}/share.jpg`, await sharePicture(wedding));
         }));

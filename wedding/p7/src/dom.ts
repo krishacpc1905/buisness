@@ -6,7 +6,7 @@ export const $$ = <E extends HTMLElement = HTMLElement>(selector: string, inside
 export const root = document.documentElement;
 
 export interface Info {
-  slug: string; lang: Lang; words: Words; zone: string; closes: number; maxParty: number; names: string[]; ends: number;
+  slug: string; lang: Lang; words: Words; zone: string; closes: number; maxParty: number; names: string[]; ends: number; demo: boolean;
   main: { title: string; start: number; end: number; time: string; venue: string; map: string };
   events: Record<string, string>;
 }

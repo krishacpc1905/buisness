@@ -85,5 +85,22 @@ const hi: Words = {
   noScript: 'उत्तर देने के लिए हमें फ़ोन या संदेश कीजिए। नंबर नीचे हैं।',
 };
 export const WORDS: Record<Lang, Words> = { en, hi };
+
+/** What the page says instead when it is shown without a backend, so that nobody believes a reply was kept. */
+const demo: Record<Lang, Partial<Words>> = {
+  en: {
+    replyBy: 'This is a demo, so replies are not sent or saved.', privateNote: 'Nothing you write here leaves your device.',
+    savedYes: 'Thank you for trying it, {name}', savedNo: 'Thank you for trying it, {name}',
+    savedYesLine: 'This is a demo. Your reply was not sent or saved.', savedOneLine: 'This is a demo. Your reply was not sent or saved.', savedNoLine: 'This is a demo. Your reply was not sent or saved.',
+    yourEvents: 'You chose',
+  },
+  hi: {
+    replyBy: 'यह एक नमूना है, इसलिए उत्तर न भेजे जाते हैं, न सहेजे जाते हैं।', privateNote: 'यहाँ लिखा कुछ भी आपके डिवाइस से बाहर नहीं जाता।',
+    savedYes: '{name}, आज़माने के लिए धन्यवाद', savedNo: '{name}, आज़माने के लिए धन्यवाद',
+    savedYesLine: 'यह एक नमूना है। आपका उत्तर न भेजा गया, न सहेजा गया।', savedOneLine: 'यह एक नमूना है। आपका उत्तर न भेजा गया, न सहेजा गया।', savedNoLine: 'यह एक नमूना है। आपका उत्तर न भेजा गया, न सहेजा गया।',
+    yourEvents: 'आपने चुना',
+  },
+};
+export const wordsFor = (lang: Lang, isDemo = false): Words => (isDemo ? { ...WORDS[lang], ...demo[lang] } : WORDS[lang]);
 export const LANGUAGE_NAMES: Record<Lang, string> = { en: 'English', hi: 'हिन्दी' };
 export const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ''));
