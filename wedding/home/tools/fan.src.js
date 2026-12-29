@@ -55,7 +55,7 @@ const make = async ({ canvas, bitmaps, size }) => {
   for (const t of textures) { renderer.initTexture(t); await new Promise(next); }
 
   const last = cards.length - 1, ease = (t) => 1 - (1 - Math.min(1, Math.max(0, t))) ** 4;
-  let spread = .13; // The angle between two cards.
+  let spread = .78 / last; // The angle between two cards. However many there are, the fan stays as wide.
   const pose = (open) => cards.forEach((card, i) => {
     const angle = (i - last / 2) * spread * ease(open * 1.35 - i * .05);
     card.position.set(Math.sin(angle) * REACH, Math.cos(angle) * REACH - REACH, -i * (THICK + .022));
@@ -63,7 +63,7 @@ const make = async ({ canvas, bitmaps, size }) => {
   });
   const fit = ([w, h, ratio]) => {
     const half = Math.tan(camera.fov * Math.PI / 360), small = w < 600; if (!w || !h) return;
-    spread = small ? .118 : .13;
+    spread = (small ? .708 : .78) / last;
     renderer.setPixelRatio(Math.min(Math.max(ratio, 1.5), 2)); // Never above 2, and a little above 1 so thin edges stay smooth.
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.position.set(.03, -.13, .46 + Math.max(1.5 / 2 / half, (small ? 2.02 : 2.12) / 2 / half / camera.aspect)); camera.updateProjectionMatrix();

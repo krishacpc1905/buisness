@@ -208,7 +208,7 @@ footer { padding-block: var(--s24); }
   .hello p { grid-column: 1 / span 3; }
   .hello .actions { grid-column: 1 / -1; }
 }
-@media (min-width: 700px) and (max-width: 899px) { .site { --tile: 2; --picture: 1; } }
+@media (min-width: 700px) and (max-width: 899px) { .site { --tile: 2; --picture: 1; } .yours:nth-child(odd) { --tile: 4; } } /* Alone in the last row, "Something new" takes all of it. */
 /* A phone held sideways: the button still belongs on the first screen. */
 @media (max-height: 480px) and (min-width: 540px) { .bar { padding-top: var(--s8); } .bar .logo { width: 64px; } .hello { padding-block: var(--s8) var(--s16); } .hello p { margin-top: var(--s8); } .hello .actions { margin-top: var(--s16); } .hero .button { min-height: 50px; } }
 @media (min-width: 900px) {
@@ -224,6 +224,7 @@ footer { padding-block: var(--s24); }
   .hero .button { padding-inline: var(--s48); }
   .websites, .contact { padding-block: var(--s96); }
   .site { --tile: 6; --picture: 3; }
+  .yours:nth-child(odd) { --tile: 12; }
   .ways { --across: 5; --first: 2; grid-column: 1 / span 5; }
   form { grid-column: 7 / -1; }
 }
@@ -235,13 +236,16 @@ footer { padding-block: var(--s24); }
   .top p { grid-column: 7 / span 3; margin-top: 0; }
   .top .link { grid-column: 10 / -1; text-decoration-color: var(--under, currentColor); }
   .grid { row-gap: var(--s96); padding-bottom: var(--s48); }
-  .site { --tile: 3; --picture: 3; row-gap: var(--s24); align-content: start; }
+  .site, .yours:nth-child(odd) { --tile: 3; --picture: 3; row-gap: var(--s24); align-content: start; }
   .site .about { grid-column: 1 / -1; }
+  .yours:nth-child(4n + 1) { --tile: 12; }
+  .yours:nth-child(4n + 1) .about { grid-column: 4 / -1; }
   .site:nth-child(even) { transform: translateY(var(--s48)); }
   .picture { border-radius: 30px; }
   .pin.on .grid { --step: clamp(0px, (100vh - 700px) * .24, 48px); padding-bottom: var(--step); }
   .pin.on .site { transform: none; }
   .pin.on .site:nth-child(even) { position: relative; top: var(--step); }
+  .pin.on .yours:nth-child(4n + 1) { margin-top: calc(var(--step) + var(--s48)); }
   .pin.on .picture { width: min(100%, var(--tall, 900px) * 540 / 944); }
 }
 @media (min-width: 1280px) { .ways { --first: 1; } .note { grid-column: 1 / span 4; } }

@@ -131,7 +131,7 @@ const measure = () => {
   }
   const rows = across === 4 ? 1 : Math.floor((room - 16 + gap) / (tall + gap)), each = [4, 2, 1].find((n) => n % across === 0 && n / across <= rows);
   if (!each) return flat();
-  cards.forEach((card, i) => { const late = i - each * 2, row = late < 0 ? Math.floor((i % each) / across) : each / across + Math.floor(late / across); card.style.gridArea = `${row + 1} / ${(i % across) * span + 1} / auto / span ${span}`; });
+  cards.forEach((card, i) => { const late = i - each * 2, row = late < 0 ? Math.floor((i % each) / across) : each / across + Math.floor(late / across); card.style.gridArea = `${row + 1} / ${(i % across) * span + 1} / auto / span ${getComputedStyle(card).getPropertyValue('--tile')}`; });
   const block = (each / across) * (tall + gap) - gap, hold = across === 4 || top + block + 16 <= room ? 0 : Math.round((room - block) / 2 - top);
   stage.style.setProperty('--hold', `${hold}px`);
   at = { each, room, start: pin.getBoundingClientRect().top + scrollY - hold };
