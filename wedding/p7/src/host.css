@@ -1,0 +1,23 @@
+@import './type.css';
+main { max-width: 1060px; margin: 0 auto; padding: 36px 20px 80px; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.8rem); }
+form.enter { max-width: 24em; margin-top: 26px; }
+label { font-weight: 650; color: var(--deep); }
+input { display: block; width: 100%; min-height: 50px; margin: 8px 0 18px; padding: .5em .8em; background: #fffdf5; border: 2px solid #b7795d; border-radius: 11px 9px 12px 8px / 9px 12px 8px 11px; }
+.trouble { color: #a30f1c; font-weight: 600; margin: 0 0 16px; }
+.totals { margin: 18px 0 6px; font-size: 1.3rem; } .totals strong { font: 400 1.9rem/1 var(--show); color: var(--madder); }
+.each { display: flex; flex-wrap: wrap; gap: 4px 26px; padding: 0; } .each b { font-weight: 650; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin: 22px 0 18px; } .bar input { width: min(320px, 100%); margin: 0; }
+.scroll { overflow-x: auto; margin: 0 -20px; padding: 0 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 1.05rem; line-height: 1.4; }
+th { text-align: start; font-weight: 650; color: var(--deep); border-bottom: 3px solid var(--saffron); padding: 8px 14px 8px 0; white-space: nowrap; }
+td { vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1.5px solid rgb(130 44 31 / .22); }
+td.name { font-weight: 650; min-width: 9em; overflow-wrap: anywhere; } td.name small { display: block; font-weight: 400; color: var(--leaf); }
+td.message { white-space: pre-line; overflow-wrap: anywhere; min-width: 14em; } td.when { white-space: nowrap; }
+tr.no td { color: #7d5a48; }
+dialog { max-width: 26em; padding: 26px; border: 0; border-radius: 16px 13px 18px 12px; background: var(--card); color: var(--ink); } dialog::backdrop { background: rgb(60 20 8 / .55); }
+dialog p { margin-bottom: 20px; }
+@media (max-width: 720px) {
+  table, tbody, tr, td { display: block; } thead { display: none; } tr { padding: 14px 0; border-bottom: 1.5px solid rgb(130 44 31 / .22); } td { border: 0; padding: 2px 0; }
+  td[data-label]:not(:empty)::before { content: attr(data-label) ': '; font-weight: 650; color: var(--leaf); }
+}
