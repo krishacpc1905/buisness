@@ -20,7 +20,7 @@ Press G to see the columns. This works only with the command above; the website 
 
 ## Put in your contact details
 
-Open `index.html` and search for `YOUR CONTACT DETAILS`. Change the link and the words of WhatsApp, email and Instagram. Delete a line you don't want.
+Open `index.html` and search for `YOUR CONTACT DETAILS`. Change the name, and the link and the words of WhatsApp and email. Delete a line you don't want. For Instagram, add a line like the others with `id="instagram"`.
 
 The form uses the same number and address. It writes a message and opens it in WhatsApp or the email app. The page itself sends and keeps nothing. While a detail is still a sample, the page says so, and the form does not open it.
 

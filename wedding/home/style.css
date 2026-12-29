@@ -178,7 +178,7 @@ img, svg, video { display: block; }
 dl { margin-top: var(--s24); }
 dl div { display: grid; grid-template-columns: repeat(var(--across), minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; min-height: 48px; }
 dt { grid-column: 1 / span var(--first); }
-dd { grid-column-end: -1; grid-column-start: calc(var(--first) + 1); overflow-wrap: anywhere; }
+dd { font-weight: 600; grid-column-end: -1; grid-column-start: calc(var(--first) + 1); overflow-wrap: anywhere; }
 dd a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration-thickness: 2px; }
 .ways > .sample { max-width: none; padding: var(--s16) max(var(--s16), 100% - var(--line)) var(--s16) var(--s16); border: 2px solid var(--rule); border-radius: 18px; }
 .field { max-width: none; margin-bottom: var(--s16); }
