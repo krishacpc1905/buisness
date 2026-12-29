@@ -12,6 +12,9 @@ export interface Shared {
   lamps: number;
 }
 
+/** A copy to look at, without a server: nothing a visitor writes is sent or saved. */
+export const demo: boolean = import.meta.env.DEMO;
+
 /** What all guests share. Undefined until the server has answered. */
 export const shared: { now?: Shared } = {};
 
@@ -27,7 +30,7 @@ const read = <T>(key: string): T | undefined => {
 
 interface Saved { id: string; reply: Reply }
 /** Also kept here, for private windows that refuse to store it. */
-let mine = read<Saved>(KEY);
+let mine = demo ? undefined : read<Saved>(KEY);
 export const savedReply = () => mine;
 
 const listeners: ((reply: Reply) => void)[] = [];
@@ -44,16 +47,16 @@ async function call(path: string, body?: unknown) {
   shared.now = (await response.json()) as Shared;
 }
 
-export const loadShared = () => call('shared').catch(() => undefined);
+export const loadShared = async () => { if (!demo) await call('shared').catch(() => undefined); };
 
 const id = mine?.id ?? Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
 
 /** Resolves only when the server has the reply. Sending again changes the same reply. */
 export async function sendReply(reply: Reply) {
-  await call('reply', { id, ...reply });
+  if (!demo) await call('reply', { id, ...reply });
   mine = { id, reply };
   try {
-    localStorage.setItem(KEY, JSON.stringify(mine));
+    if (!demo) localStorage.setItem(KEY, JSON.stringify(mine));
   } catch {
     // Private windows may refuse. The reply is on the server all the same.
   }

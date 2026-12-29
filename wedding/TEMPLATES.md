@@ -34,7 +34,7 @@ All three templates upgrade the reference site with a **3D Wax Seal Envelope Gat
 
 ## `p9`: Ram Darbar, Ayodhya (3D walkthrough)
 
-A guided walk through a 3D Ayodhya mandir: Shri Ganesh, the Ram Darbar, then the invitation card, celebrations, countdown, photographs and reply. The wedding itself is in Adajan, Surat. It keeps its own replies and does not need the shared backend.
+A guided walk through a 3D Ayodhya mandir: Shri Ganesh, the Ram Darbar, then the invitation on a stack of cards (each tap pops one away and shows the next celebration, the last has the venue), countdown, photographs and reply. The wedding itself is in Adajan, Surat. It keeps its own replies and does not need the shared backend.
 
 | Folder | Couple & Date | Aesthetic Theme | Dev Port | Edit |
 | --- | --- | --- | --- | --- |

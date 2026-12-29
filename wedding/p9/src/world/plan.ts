@@ -16,7 +16,7 @@ export const GHAT = { upper: { from: 4, to: 9, y: 4 }, lower: { from: 13, to: 21
 export const HALL = { nritya: 22.8, rang: 11.7, sabha: -1, side: 14.5 };
 export const GANESH = { x: -7, z: 11.7, base: FLOOR + 0.92, size: 1.3 };
 export const DARBAR = { z: -16.6, base: FLOOR + 1.18, size: 1.3 };
-/** The lamp towers of the celebrations, one for each, along the terrace above the river. */
+/** Lamp towers along the terrace above the river, one for each celebration. They are lit at dusk. */
 export const TOWERS = { x: 32.4, from: 5, to: 33 };
 export const towerAt = (i: number, count: number) => TOWERS.from + (count > 1 ? (i / (count - 1)) * (TOWERS.to - TOWERS.from) : 0);
 /** The photographs hang between these arches on the lower landing. */

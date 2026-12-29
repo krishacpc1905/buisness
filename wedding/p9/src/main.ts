@@ -4,6 +4,7 @@ import '@fontsource/mukta/600.css';
 import './style.css';
 import { Group, Light, LoadingManager, Mesh, NeutralToneMapping, PCFShadowMap, PerspectiveCamera, Scene, Texture, TextureLoader, Timer, Vector2, Vector3, Vector4, WebGLRenderer, type BufferGeometry, type Object3D } from 'three';
 import { chapters, HOURS } from './chapters/index.ts';
+import { STEP_OUT } from './chapters/patrika.ts';
 import type { Moment, Stage } from './chapters/types.ts';
 import { createCameraPath } from './journey/path.ts';
 import { createScroll } from './journey/scroll.ts';
@@ -96,7 +97,7 @@ const mandir = createMandir(kit);
 await pause();
 const ghat = createGhat(kit, wedding.celebrations.length);
 await pause();
-const feast = createFeast(scene, phone);
+const feast = createFeast(scene, phone, ghat.towers);
 scene.add(mandir.outside, mandir.inside, ghat.group);
 // Where the lamps burn inside: the first hall, before Ganesha, the great hall, the last hall, and the sanctum.
 ([[0, 13.4, 23, 1], [-4.4, 12.6, 11.7, 1.2], [0, 14, 9, 1.1], [0, 14, -1, 1.2], [0, 13, -13, 1.6]] as const).forEach((lamp, i) => air.lamps.value[i].set(lamp[0], lamp[1], lamp[2], lamp[3]));
@@ -135,7 +136,7 @@ const marks = chapters.map((chapter, i) => {
   const mark = el('a'), name = el('span', '', chapter.title);
   mark.href = `#${chapter.id}`;
   mark.append(name);
-  mark.addEventListener('click', (event) => { event.preventDefault(); travel(chapter.id, chapter.stops.at(chapter.id === 'utsav' ? 0 : -1)?.at ?? (i ? 0.4 : 0)); });
+  mark.addEventListener('click', (event) => { event.preventDefault(); travel(chapter.id, chapter.stops.at(chapter.id === 'patrika' ? 0 : -1)?.at ?? (i ? 0.4 : 0)); });
   nav.append(mark);
   return mark;
 });
@@ -147,12 +148,16 @@ veil.append(el('i'), el('i'));
 const stops = chapters.flatMap((chapter, i) => chapter.stops.map((stop) => ({ ...stop, journey: i + stop.at })));
 /** With the guide, the walk goes on by itself. Without, each stop waits for the guest. */
 let guided = false, waiting = 0;
+/** From one card to the next is only a step: the guide's button already names the card after it. */
+let brief = false;
+const onItsWay = () => (brief ? scroll.goal : undefined) ?? scroll.read();
 const nextStop = (from: number) => stops.findIndex((stop) => stop.journey > from + 0.03);
 const walkOn = () => {
-  const from = scroll.read(), i = nextStop(from);
+  const from = onItsWay(), i = nextStop(from);
   if (i < 0) return;
-  const stop = stops[i], whole = stop.journey - (stops[i - 1]?.journey ?? 0), seconds = Math.max(3, stop.walk * clamp((stop.journey - from) / whole));
+  const stop = stops[i], whole = stop.journey - (stops[i - 1]?.journey ?? 0), seconds = stop.walk < 2 ? stop.walk : Math.max(3, stop.walk * clamp((stop.journey - from) / whole));
   waiting = 0;
+  brief = stop.walk < 2;
   if (calm()) { leap(stop.journey); arrive(i); } else scroll.glide(stop.journey, seconds, () => arrive(i));
 };
 const arrive = (i: number) => {
@@ -164,7 +169,7 @@ scroll.onTaken(() => { guided = false; waiting = 0; });
 window.addEventListener('pointerdown', (event) => { if (waiting && !(event.target instanceof Element && event.target.closest('.guide'))) waiting = Math.max(waiting, 9); });
 
 const guide = button('guide', '', () => {
-  if (scroll.walking) { scroll.stop(); guided = false; return; }
+  if (scroll.walking && !brief) { scroll.stop(); guided = false; return; }
   // Before the Ram Darbar the guide keeps the lead; after it, each stop has something to read.
   guided = journey < place('patrika');
   walkOn();
@@ -188,8 +193,10 @@ const leap = (to: number) => {
 function travel(id: string, at: number) {
   const to = place(id) + at, far = Math.abs(to - journey);
   if (root.classList.contains('loading')) return void begin(to);
-  if (far > 0.75) leap(to);
-  else scroll.glide(to, 2 + far * 9);
+  if (far > 0.75 || calm()) return leap(to);
+  // From card to card.
+  brief = far < 0.12;
+  scroll.glide(to, brief ? 0.9 : 2 + far * 9);
 }
 
 /** Resolves when the murtis, the stone and every chapter are there. */
@@ -211,7 +218,7 @@ const awaited: Promise<unknown>[] = [];
 const opening = { value: 0 };
 const buildChapter = (index: number) => {
   const stage: Stage = {
-    group: groups[index], pin: pins[index], camera, kit, loader, lamps, water, sound, feast, shift, turn, phone, narrow, calm, guest, opening, travel,
+    group: groups[index], pin: pins[index], camera, kit, loader, lamps, water, sound, feast, shift, turn, phone, narrow, calm, guest, opening, travel, onward: () => { if (!scroll.walking || brief) walkOn(); },
     begin: () => void begin(), waitFor: (thing) => { awaited.push(thing); },
   };
   plays[index] = chapters[index].build(stage);
@@ -225,7 +232,7 @@ const hourAt = (at: number) => {
   const [a, b] = [hours[next - 1], hours[next]];
   return mix(a[1], b[1], (at - a[0]) / (b[0] - a[0]));
 };
-const [PORCH, HALL, OUT, RIVER] = [place('mandir') + 0.62, place('mandir') + 0.95, place('patrika') + 0.12, place('nimantran')];
+const [PORCH, HALL, OUT, RIVER] = [place('mandir') + 0.62, place('mandir') + 0.95, place('patrika') + STEP_OUT[0], place('nimantran')];
 
 const timer = new Timer();
 timer.connect(document);
@@ -282,7 +289,7 @@ const frame = (now: number) => {
 
   // The opening starts in the last hour of the night. A guest who walks on early takes the morning along.
   if (journey > 0.5) opening.value = Math.min(1, opening.value + dt / 2.5);
-  const hour = hourAt(journey) - (1 - opening.value) * 1.75, inside = ramp(PORCH, HALL, journey) * (1 - ramp(OUT, OUT + 0.22, journey));
+  const hour = hourAt(journey) - (1 - opening.value) * 1.75, inside = ramp(PORCH, HALL, journey) * (1 - ramp(OUT, place('patrika') + STEP_OUT[1], journey));
   setFireTime(seconds);
   air.time.value = seconds;
   air.wind.value = calm() ? 0.25 : 0.7;
@@ -293,7 +300,7 @@ const frame = (now: number) => {
   chapters.forEach((chapter, i) => {
     const [before, after] = chapter.reach ?? [1, 1];
     groups[i].visible = journey > i - before && journey < i + 1 + after;
-    if (groups[i].visible) plays[i]?.({ p: journey - i, dt, time: seconds, hour });
+    if (groups[i].visible) plays[i]?.({ p: journey - i, goal: scroll.goal === undefined ? undefined : scroll.goal - i, dt, time: seconds, hour });
   });
   camera.position.add(shift);
   camera.rotation.y += turn.x;
@@ -306,7 +313,7 @@ const frame = (now: number) => {
   }
   camera.updateMatrixWorld();
 
-  day.update(hour, camera.position, seconds, journey > HALL && journey < OUT - 0.1);
+  day.update(hour, camera.position, seconds, journey > HALL && journey < OUT);
   renderer.toneMappingExposure = mix(1.2, 1.28, day.now.night);
   setPetalWorld(seconds, day.now.tint);
   tintFar(day.now);
@@ -329,9 +336,9 @@ const frame = (now: number) => {
       if (i === index) mark.setAttribute('aria-current', 'true'); else mark.removeAttribute('aria-current');
     });
   }
-  const next = nextStop(target), label = scroll.walking ? 'Pause the walk' : (stops[next]?.label ?? '');
+  const far = scroll.walking && !brief, next = nextStop(onItsWay()), label = far ? 'Pause the walk' : (stops[next]?.label ?? '');
   if (label !== told) guideWord.textContent = told = label;
-  guide.classList.toggle('walking', scroll.walking);
+  guide.classList.toggle('walking', far);
   guide.style.setProperty('--wait', waiting > 0 ? String(clamp(1 - waiting / 11)) : '0');
   show(guide, !!label && !root.classList.contains('loading') && (journey > 0.12 || scroll.walking));
   root.classList.toggle('started', journey > 0.12);

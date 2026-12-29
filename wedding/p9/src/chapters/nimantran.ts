@@ -2,7 +2,7 @@ import { InstancedMesh, Matrix4, MeshStandardMaterial, Vector3 } from 'three';
 import { Flames } from '../kit/fire.ts';
 import { turned } from '../kit/masonry.ts';
 import { mix, ramp, random } from '../kit/math.ts';
-import { onReply, savedReply, shared } from '../ui/api.ts';
+import { demo, onReply, savedReply, shared } from '../ui/api.ts';
 import { contactList } from '../ui/contacts.ts';
 import { button, el, show } from '../ui/page.ts';
 import { buildForm } from '../ui/reply-form.ts';
@@ -31,9 +31,9 @@ export const nimantran: Chapter = {
     group.add(cups, fire);
 
     const panel = el('article', 'sheet rsvp'), asking = el('div'), thanks = el('div', 'thanks');
-    const submit = button('chip strong', 'Send reply and light a lamp', () => { if (!form.ready()) return; submit.disabled = true; void form.send().finally(() => { submit.disabled = false; }); });
+    const submit = button('chip strong', demo ? 'Light a lamp' : 'Send reply and light a lamp', () => { if (!form.ready()) return; submit.disabled = true; void form.send().finally(() => { submit.disabled = false; }); });
     const form = buildForm(guest, submit);
-    asking.append(el('h2', 'title', 'Will you be with us?'), el('p', 'text', 'Your reply lights a lamp on the Saryu, and that lamp lights the rest.'), form.form);
+    asking.append(el('h2', 'title', 'Will you be with us?'), el('p', 'text', `Your reply lights a lamp on the Saryu, and that lamp lights the rest.${demo ? ' This is a demo, so replies are not sent or saved.' : ''}`), form.form);
     const heading = el('h2', 'title'), line = el('p', 'text'), others = el('p', 'text'), again = el('div', 'ways'), map = el('a', 'chip', 'Open the map');
     Object.assign(map, { href: mapLink, target: '_blank', rel: 'noreferrer' });
     again.append(button('chip', 'Change my reply', () => swap(false)), map, button('chip', 'Darshan again', () => travel('welcome', 0)));
@@ -49,7 +49,7 @@ export const nimantran: Chapter = {
       heading.textContent = reply.coming ? `Thank you, ${reply.name}.` : `We will miss you, ${reply.name}.`;
       line.textContent = reply.coming ? `We will see you in Adajan on ${weekday}, ${longDate}. ${wedding.first} and ${wedding.second} are waiting for you.` : `${names} have your blessings, and your lamp is on the river all the same.`;
       const n = shared.now?.lamps ?? 0;
-      others.textContent = n > 1 ? `${n} families have lit a lamp here so far.` : '';
+      others.textContent = demo ? 'This is a demo. Your reply was not sent or saved.' : n > 1 ? `${n} families have lit a lamp here so far.` : '';
       panel.scrollTop = 0;
     };
     /** Where the guest's own lamp is on its way: 0 in their hands, 1 out on the river. */

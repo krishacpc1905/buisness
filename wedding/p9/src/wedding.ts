@@ -6,6 +6,8 @@ export interface Celebration {
   time: string;
   place: string;
   dress: string;
+  /** The colour of its card and the drawing on it. */
+  look: 'haldi' | 'mehendi' | 'sangeet' | 'pheras' | 'reception';
   /** Only for an event away from the main venue: a Google Maps link of its own. */
   mapUrl?: string;
 }
@@ -37,13 +39,13 @@ export const wedding = {
     travel: 'Surat railway station and Surat airport are both a short drive from Adajan.',
   },
 
-  /** SAMPLE events: check every name, time and place. One lamp tower is lit for each, so keep to five or fewer. */
+  /** SAMPLE events: check every name, time and place. Each has a card behind the invitation, in this order. */
   celebrations: [
-    { name: 'Ganesh Sthapana and Haldi', line: 'Ganesh ji is welcomed home, and then the turmeric comes out.', day: -1, time: '10:00 AM', place: 'Family home, Adajan', dress: 'Yellow' },
-    { name: 'Mehendi', line: 'Henna on every hand, and dhol by the end of it.', day: -1, time: '4:00 PM', place: 'Family home, Adajan', dress: 'Greens' },
-    { name: 'Sangeet', line: 'Both families have been practising. Some of us needed it.', day: -1, time: '7:30 PM', place: 'Wedding venue, Adajan', dress: 'Something you can dance in' },
-    { name: 'Baraat and Pheras', line: 'Seven steps round the fire, with all of you as witness.', day: 0, time: 'Baraat 5:00 PM, pheras 7:00 PM', place: 'Wedding venue, Adajan', dress: 'Saffron, red and gold' },
-    { name: 'Reception', line: 'Dinner, blessings and a great many photographs.', day: 1, time: '7:30 PM', place: 'Wedding venue, Adajan', dress: 'Indian formal' },
+    { name: 'Ganesh Sthapana and Haldi', line: 'Ganesh ji is welcomed home, and then the turmeric comes out.', day: -1, time: '10:00 AM', place: 'Family home, Adajan', dress: 'Yellow', look: 'haldi' },
+    { name: 'Mehendi', line: 'Henna on every hand, and dhol by the end of it.', day: -1, time: '4:00 PM', place: 'Family home, Adajan', dress: 'Greens', look: 'mehendi' },
+    { name: 'Sangeet', line: 'Both families have been practising. Some of us needed it.', day: -1, time: '7:30 PM', place: 'Wedding venue, Adajan', dress: 'Something you can dance in', look: 'sangeet' },
+    { name: 'Baraat and Pheras', line: 'Seven steps round the fire, with all of you as witness.', day: 0, time: 'Baraat 5:00 PM, pheras 7:00 PM', place: 'Wedding venue, Adajan', dress: 'Saffron, red and gold', look: 'pheras' },
+    { name: 'Reception', line: 'Dinner, blessings and a great many photographs.', day: 1, time: '7:30 PM', place: 'Wedding venue, Adajan', dress: 'Indian formal', look: 'reception' },
   ] as Celebration[],
 
   /** SAMPLE numbers. Who guests can call: one contact for each side. Leave person empty to hide it. */
