@@ -1,0 +1,33 @@
+{
+  "name": "Toll",
+  "temporary": true,
+  "rights": "Original character designed for P6. Not a Marvel character. Free to use and share.",
+  "model": {"full": "body.glb", "light": "body-light.glb"},
+  "motion": "motion.glb",
+  "finish": "suit",
+  "height": 1.98,
+  "speeds": { "walk": 1.219, "run": 3.029 },
+  "about": "a heavy fighter wearing bronze bells as armour",
+  "glow": "#ffb070",
+  "visor": "#6e4416",
+  "wear": "#b07a3c",
+  "patina": "#5f9a86",
+  "accent": "#e0a04a",
+  "moves": [
+    {"id": "combo", "label": "Three blows", "clip": "combo", "layer": "body", "cues": [{"at": 0.3, "do": "step"}, {"at": 2.02, "do": "slam", "ahead": 0.72}]},
+    {"id": "ring", "label": "Ring the bells", "clip": "ring", "layer": "body", "cues": [{"at": 1.13, "do": "toll", "ahead": 0.45}]}
+  ],
+  "springs": [
+    {"bone": "sally1", "tip": [-0.012, -0.18, 0], "stiffness": 70, "damping": 3.2, "limit": 34},
+    {"bone": "sally2", "tip": [-0.012, -0.185, 0], "stiffness": 60, "damping": 3, "limit": 30},
+    {"bone": "sally3", "tip": [0.008, -0.26, 0.01], "stiffness": 46, "damping": 2.6, "limit": 36}
+  ],
+  "words": [
+    ["Toll", "Toll is an original design made for P6, not a Marvel character. The Marvel roster takes the stage once licensed files arrive."],
+    ["Every step has weight", "Tap the floor and Toll walks there. Far spots start a slow, heavy run."],
+    ["A lamp behind the louvres", "The helmet follows the camera. Tap the armour and it flinches."],
+    ["Three blows", "A jab, a hook, then both bells into the floor."],
+    ["A bell on each arm", "Ring the bells and the sound rolls out across the hall."],
+    ["Look around Toll", "Drag to turn the camera. Every action works from any angle."]
+  ]
+}

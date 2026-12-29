@@ -65,7 +65,7 @@ export function WaxSealGate({
         style={{
           position: 'absolute',
           inset: 0,
-          backgroundImage: 'url(./images/lotus-save-the-date.svg)',
+          backgroundImage: 'url(./images/lotus-backdrop.webp)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           opacity: 0.14,

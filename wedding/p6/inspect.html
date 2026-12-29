@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>P6 character inspector</title>
+    <style>
+      body { margin: 0; background: #8b9095; font: 14px system-ui; }
+      canvas { display: block; }
+      #clips { position: fixed; left: 8px; top: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+    </style>
+  </head>
+  <body>
+    <div id="clips"></div>
+    <!-- Development tool: shows one character file with plain light. Not part of the build. -->
+    <script type="module">
+      import * as THREE from 'three';
+      import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+      import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+      import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+      const file = new URLSearchParams(location.search).get('file') ?? '/cast/test-suit/suit.glb', clips = new URLSearchParams(location.search).get('clips') ?? '/cast/test-suit/motion.glb';
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      document.body.append(renderer.domElement);
+      const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 0.05, 50);
+      scene.background = new THREE.Color('#7d8388');
+      scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.03).texture;
+      scene.environmentIntensity = 0.5;
+      const sun = new THREE.DirectionalLight('#ffffff', 2.6); sun.position.set(2, 4, 3); scene.add(sun, new THREE.GridHelper(4, 16, 0x444444, 0x666666));
+      const orbit = new OrbitControls(camera, renderer.domElement); orbit.target.set(0, 1, 0); camera.position.set(1.7, 1.5, 4.6);
+      const gltf = await new GLTFLoader().loadAsync(file);
+      if (!gltf.animations.length) gltf.animations = (await new GLTFLoader().loadAsync(clips)).animations;
+      const mixer = new THREE.AnimationMixer(gltf.scene);
+      gltf.scene.traverse((o) => {
+        if (!o.isMesh) return;
+        o.frustumCulled = false; const m = o.material, tint = o.geometry.getAttribute('_tint');
+        if (tint) { const c = new Float32Array(tint.count * 3), k = o.geometry.getAttribute('_mask'); for (let i = 0; i < tint.count; i++) for (let j = 0; j < 3; j++) c[i * 3 + j] = tint.getComponent(i, j) ** 2 * (0.25 + 0.75 * k.getX(i)); o.geometry.setAttribute('color', new THREE.BufferAttribute(c, 3)); m.vertexColors = true; }
+      });
+      scene.add(gltf.scene);
+      const play = (name, t) => { mixer.stopAllAction(); const a = mixer.clipAction(THREE.AnimationClip.findByName(gltf.animations, name)).play(); if (t !== undefined) { a.time = t; a.paused = true; } mixer.update(0); };
+      for (const a of gltf.animations) { const b = document.createElement('button'); b.textContent = a.name; b.onclick = () => play(a.name); document.querySelector('#clips').append(b); }
+      const size = () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }; addEventListener('resize', size); size();
+      let last = performance.now(); renderer.setAnimationLoop((now) => { mixer.update(Math.min(0.05, (now - last) / 1000)); last = now; orbit.update(); renderer.render(scene, camera); });
+      /** A contact sheet: one view for each [clip, time, azimuth, height, distance]. */
+      const sheet = (cells, cols = 4) => {
+        renderer.setAnimationLoop(null); const rows = Math.ceil(cells.length / cols), [w, h] = [innerWidth / cols, innerHeight / rows]; renderer.setScissorTest(true);
+        cells.forEach(([clip, t, az = 25, y = 1, d = 4.4], i) => {
+          if (clip) play(clip, t); else { mixer.stopAllAction(); gltf.scene.traverse((o) => o.isSkinnedMesh && o.skeleton.pose()); }
+          const x = (i % cols) * w, v = innerHeight - (Math.floor(i / cols) + 1) * h, r = (az * Math.PI) / 180, target = new THREE.Vector3(0, y, 0);
+          renderer.setViewport(x, v, w, h); renderer.setScissor(x, v, w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+          camera.position.set(Math.sin(r) * d, y + d * 0.08, Math.cos(r) * d); camera.lookAt(target); renderer.render(scene, camera);
+        });
+      };
+      Object.assign(window, { play, sheet, orbit, camera, ready: true });
+    </script>
+  </body>
+</html>

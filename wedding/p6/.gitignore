@@ -1,0 +1,12 @@
+node_modules/
+dist/
+art/build/
+*.local
+# Character files that need a licence never enter this repository.
+/cast-private/
+public/cast/*
+!public/cast/toll/
+!public/cast/fulmar/
+!public/cast/belay/
+!public/cast/test-suit/
+!public/cast/test-dummy/

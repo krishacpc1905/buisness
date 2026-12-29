@@ -65,7 +65,7 @@ export function WaxSealGate({
         style={{
           position: 'absolute',
           inset: 0,
-          backgroundImage: 'url(./images/emerald-save-the-date.svg)',
+          backgroundImage: 'url(./images/emerald-backdrop.webp)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           opacity: 0.14,

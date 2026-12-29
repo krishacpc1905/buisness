@@ -1,0 +1,151 @@
+{
+  "name": "Test dummy",
+  "temporary": true,
+  "rights": "Own work for P6. Free to use and share.",
+  "model": {
+    "full": "dummy.glb"
+  },
+  "motion": "../test-suit/motion.glb",
+  "retarget": true,
+  "bones": {
+    "hips": "Root_Pelvis",
+    "spine": "Spine_A",
+    "chest": "Spine_B",
+    "upper": "Spine_C",
+    "neck": "Neck_",
+    "head": "Head_",
+    "clavicle.L": "LeftCollar",
+    "arm.L": "LeftUpArm",
+    "fore.L": "LeftLowArm",
+    "hand.L": "LeftPalm",
+    "thigh.L": "LeftUpLeg",
+    "shin.L": "LeftLowLeg",
+    "foot.L": "LeftAnkle",
+    "toe.L": "LeftBall",
+    "thumb1.L": "LeftThumb0",
+    "thumb2.L": "LeftThumb1",
+    "thumb3.L": "LeftThumb2",
+    "index1.L": "LeftPoint0",
+    "index2.L": "LeftPoint1",
+    "index3.L": "LeftPoint2",
+    "middle1.L": "LeftMid0",
+    "middle2.L": "LeftMid1",
+    "middle3.L": "LeftMid2",
+    "ring1.L": "LeftRing0",
+    "ring2.L": "LeftRing1",
+    "ring3.L": "LeftRing2",
+    "little1.L": "LeftPinky0",
+    "little2.L": "LeftPinky1",
+    "little3.L": "LeftPinky2",
+    "clavicle.R": "RightCollar",
+    "arm.R": "RightUpArm",
+    "fore.R": "RightLowArm",
+    "hand.R": "RightPalm",
+    "thigh.R": "RightUpLeg",
+    "shin.R": "RightLowLeg",
+    "foot.R": "RightAnkle",
+    "toe.R": "RightBall",
+    "thumb1.R": "RightThumb0",
+    "thumb2.R": "RightThumb1",
+    "thumb3.R": "RightThumb2",
+    "index1.R": "RightPoint0",
+    "index2.R": "RightPoint1",
+    "index3.R": "RightPoint2",
+    "middle1.R": "RightMid0",
+    "middle2.R": "RightMid1",
+    "middle3.R": "RightMid2",
+    "ring1.R": "RightRing0",
+    "ring2.R": "RightRing1",
+    "ring3.R": "RightRing2",
+    "little1.R": "RightPinky0",
+    "little2.R": "RightPinky1",
+    "little3.R": "RightPinky2"
+  },
+  "height": 1.72,
+  "speeds": {
+    "walk": 1.22,
+    "run": 3.03
+  },
+  "moves": [
+    {
+      "id": "arc",
+      "label": "Discharge",
+      "clip": "arc",
+      "layer": "upper",
+      "aim": true,
+      "cues": [
+        {
+          "at": 0.66,
+          "do": "arc"
+        },
+        {
+          "at": 2.1,
+          "do": "arc-end"
+        }
+      ]
+    },
+    {
+      "id": "pulse",
+      "label": "Ground pulse",
+      "clip": "pulse",
+      "layer": "body",
+      "cues": [
+        {
+          "at": 0.1,
+          "do": "charge"
+        },
+        {
+          "at": 1.06,
+          "do": "pulse"
+        }
+      ]
+    },
+    {
+      "id": "salute",
+      "label": "Wave",
+      "clip": "salute",
+      "layer": "upper",
+      "arms": "L",
+      "cues": []
+    }
+  ],
+  "glow": "#ffd27a",
+  "jets": [
+    {
+      "bone": "foot.L",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "along": [
+        0,
+        -1,
+        0
+      ],
+      "size": 0.05
+    },
+    {
+      "bone": "foot.R",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "along": [
+        0,
+        -1,
+        0
+      ],
+      "size": 0.05
+    }
+  ],
+  "coil": {
+    "bone": "hand.R",
+    "at": [
+      0,
+      0,
+      0
+    ]
+  }
+}

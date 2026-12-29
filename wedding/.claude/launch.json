@@ -1,0 +1,9 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {"name": "p7", "runtimeExecutable": "npm.cmd", "runtimeArgs": ["--prefix", "E:/buisness/wedding/p7", "run", "dev"], "port": 5179},
+    {"name": "p8", "runtimeExecutable": "npm.cmd", "runtimeArgs": ["--prefix", "E:/buisness/wedding/p8", "run", "dev"], "port": 5180},
+    {"name": "home", "runtimeExecutable": "node", "runtimeArgs": ["E:/buisness/wedding/home/tools/serve.mjs"], "port": 5181},
+    {"name": "p9", "runtimeExecutable": "npm.cmd", "runtimeArgs": ["--prefix", "E:/buisness/wedding/p9", "run", "dev"], "port": 5182}
+  ]
+}
