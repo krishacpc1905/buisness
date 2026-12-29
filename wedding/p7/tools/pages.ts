@@ -6,8 +6,8 @@ import { themes } from '../themes/index.ts';
 
 const h = (text: string) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-/** Runs before the first paint: with scripts on, a guest who has been here goes straight to the details. */
-export const FIRST = `(function(r){r.classList.add('js');try{if(location.hash.length>1||localStorage.getItem('press:'+r.dataset.slug+':opened'))r.classList.add('opened')}catch(e){if(location.hash.length>1)r.classList.add('opened')}})(document.documentElement)`;
+/** Runs before the first paint. The opening shows on every visit; only a link to one part of the page goes straight there. */
+export const FIRST = `(function(r){r.classList.add('js');if(location.hash.length>1)r.classList.add('opened')})(document.documentElement)`;
 
 export const home = (wedding: Wedding, lang: Lang) => `/${wedding.slug}/${lang === wedding.languages[0] ? '' : `${lang}/`}`;
 

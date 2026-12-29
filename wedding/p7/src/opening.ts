@@ -1,4 +1,4 @@
-import { $, $$, calm, kept, root } from './dom.ts';
+import { $, $$, calm, root } from './dom.ts';
 import { atMost, painted, SETTLE, TRAVEL, unpack } from './motion.ts';
 
 const cover = $('#cover'), page = $('#page'), dock = $('#dock'), seal = $('#open'), straight = $('#straight'), skip = $('#skip'), title = $('h1');
@@ -13,7 +13,6 @@ function finish(focus: boolean) {
   running.forEach((animation) => animation.cancel());
   running = [];
   skip.hidden = true; straight.hidden = false; seal.hidden = false;
-  kept.set('opened', '1');
   if (focus) title.focus({ preventScroll: true });
 }
 
