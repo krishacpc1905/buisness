@@ -1,0 +1,29 @@
+{
+  "name": "Unit 07",
+  "temporary": true,
+  "rights": "Own work for P6. Free to use and share.",
+  "model": { "full": "suit.glb", "light": "suit-light.glb" },
+  "motion": "motion.glb",
+  "finish": "suit",
+  "height": 2.03,
+  "speeds": { "walk": 1.435, "run": 3.569 },
+  "morphs": { "breath": "breath", "brace": "brace" },
+  "glow": "#8fffd6",
+  "moves": [
+    { "id": "arc", "label": "Discharge", "clip": "arc", "layer": "upper", "aim": true, "cues": [{ "at": 0.66, "do": "arc" }, { "at": 2.1, "do": "arc-end" }] },
+    { "id": "pulse", "label": "Ground pulse", "clip": "pulse", "layer": "body", "cues": [{ "at": 0.1, "do": "charge" }, { "at": 1.06, "do": "pulse" }] },
+    { "id": "salute", "label": "Wave", "clip": "salute", "layer": "upper", "arms": "L", "cues": [] }
+  ],
+  "jets": [
+    { "bone": "pod.L", "at": [0.045, -0.15, -0.01], "along": [0, -1, 0], "size": 0.056 },
+    { "bone": "pod.R", "at": [-0.045, -0.15, -0.01], "along": [0, -1, 0], "size": 0.056 }
+  ],
+  "coil": { "bone": "fore.R", "at": [-0.066, -0.235, 0.02] },
+  "springs": [
+    { "bone": "antenna", "tip": [0, 0.11, -0.01], "stiffness": 260, "damping": 5, "limit": 24 },
+    { "bone": "antenna2", "tip": [0, 0.11, -0.01], "stiffness": 150, "damping": 3.4, "limit": 38 },
+    { "bone": "flap.L", "tip": [0, -0.14, 0], "stiffness": 170, "damping": 6, "limit": 20 },
+    { "bone": "flap.R", "tip": [0, -0.14, 0], "stiffness": 170, "damping": 6, "limit": 20 }
+  ],
+  "cloth": [{ "bone": "hips", "at": [0.075, 0.0, -0.152], "across": [0.13, 0, 0.012], "length": 0.5, "color": "#e07a2c" }]
+}

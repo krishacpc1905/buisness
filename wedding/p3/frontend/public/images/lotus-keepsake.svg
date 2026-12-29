@@ -144,5 +144,5 @@
   <text x="540" y="1077" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#592d35" letter-spacing="3">LOTUS EDITION</text>
 
   <!-- Footer Note -->
-  <text x="540" y="1142" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="24" fill="#592d35" opacity="0.82">Thank you for filling our story with grace & joy.</text>
+  <text x="540" y="1142" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="24" fill="#592d35" opacity="0.82">Thank you for filling our story with grace &amp; joy.</text>
 </svg>

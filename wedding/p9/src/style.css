@@ -1,0 +1,484 @@
+/*
+  The words of this site are cloth and print, as at a temple: saffron flags that fly in from the pole,
+  and turmeric paper printed in kumkum red, as the first invitation of an Indian wedding always is.
+*/
+:root {
+  --bhagwa: #f58a1f;
+  --bhagwa-deep: #dd6410;
+  --haldi: #ffd658;
+  --haldi-light: #ffe48c;
+  --kumkum: #8a0f1b;
+  --kumkum-deep: #5a0811;
+  --night: #101a3a;
+  --flame: #ffc65c;
+  --display: 'Jaini', 'Tiro Devanagari Hindi', Georgia, serif;
+  --body: 'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --rise: 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  --foot: calc(1.25rem + env(safe-area-inset-bottom));
+  /* Room for the guide's button under everything else. */
+  --above: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  color: var(--kumkum-deep);
+  font: 400 1.0625rem/1.45 var(--body);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 3px var(--kumkum-deep); }
+
+#world { position: fixed; inset: 0 auto auto 0; width: 100%; height: 100vh; height: 100lvh; }
+.building #world { visibility: hidden; }
+#journey { position: relative; }
+.chapter { height: calc(var(--screens) * 100vh); height: calc(var(--screens) * 100svh); }
+.loading { overflow: hidden; }
+
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  overflow: clip; /* hidden alone can still be scrolled, by focus moving to a card that is off screen */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.title { font: 400 clamp(2rem, 8vw, 3rem)/1 var(--display); text-wrap: balance; }
+.text { font-size: clamp(1.0625rem, 4.2vw, 1.1875rem); line-height: 1.4; text-wrap: pretty; }
+.big { font: 400 1.75rem/1 var(--display); }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* A flag of the mandir. It flies in from its pole at the edge of the screen. */
+.caption {
+  position: absolute;
+  left: 0;
+  max-width: min(33rem, calc(100% - 2.75rem));
+  padding: 1rem 4rem 1rem 1.25rem;
+  color: var(--kumkum-deep);
+  background:
+    linear-gradient(var(--kumkum) 0 0) 0 0.375rem / 100% 2px no-repeat,
+    linear-gradient(var(--kumkum) 0 0) 0 calc(100% - 0.375rem) / 100% 2px no-repeat,
+    linear-gradient(96deg, var(--bhagwa-deep), var(--bhagwa) 14%, #fb9c33 46%, var(--bhagwa) 72%, #f79a35);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 2.25rem) 50%, 100% 100%, 0 100%);
+  pointer-events: none;
+  transform: translateX(-104%);
+  visibility: hidden;
+  transition: transform var(--rise), visibility 0s 0.8s;
+}
+.caption.on { transform: none; visibility: visible; transition: transform var(--rise), visibility 0s; }
+.caption.low { bottom: calc(var(--above) + 4.25rem); }
+.caption.high { top: calc(4.75rem + env(safe-area-inset-top)); }
+.caption .text { margin-top: 0.25rem; line-height: 1.3; }
+.hindi { font-size: clamp(2.125rem, 9vw, 3.25rem); line-height: 1.12; }
+
+/* Buttons that move something in the scene. */
+.dock {
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: var(--above);
+  display: flex;
+  justify-content: center;
+  gap: 0.625rem;
+  pointer-events: none;
+  transform: translateY(16rem);
+  visibility: hidden;
+  transition: transform var(--rise), visibility 0s 0.8s;
+}
+.dock.on { transform: none; visibility: visible; transition: transform var(--rise), visibility 0s; }
+.dock > * { pointer-events: auto; }
+
+.chip {
+  display: inline-grid;
+  place-items: center;
+  min-height: 2.875rem;
+  padding: 0.5rem 1.125rem;
+  border: 2px solid var(--kumkum);
+  border-radius: 0;
+  background: var(--haldi-light);
+  color: var(--kumkum-deep);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.chip.strong { min-height: 3.375rem; background: var(--kumkum); color: #ffe9b0; font-size: 1.125rem; }
+.chip:disabled { opacity: 0.7; }
+@media (hover: hover) {
+  .chip:not(:disabled):hover { background: #fff3c4; }
+  .chip.strong:not(:disabled):hover { background: #a81523; }
+}
+.chip:active { transform: translateY(1px); }
+.ways { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* The opening. */
+.written {
+  position: absolute;
+  inset: 0 0 auto;
+  top: 21%;
+  color: #ffe2a0;
+  font: 400 clamp(4.25rem, 10.5vw, 9.5rem)/0.98 var(--display);
+  text-align: center;
+  text-shadow: 0 0 0.5em rgb(255 140 40 / 0.55);
+  pointer-events: none;
+}
+.written span { display: block; }
+
+.reveal {
+  position: absolute;
+  z-index: 1;
+  left: clamp(1.5rem, 6vw, 7rem);
+  top: 0;
+  width: 24rem;
+  padding: clamp(5.5rem, 15vh, 9rem) 2rem 6.5rem;
+  color: var(--kumkum-deep);
+  text-align: center;
+  background:
+    linear-gradient(90deg, transparent 0.75rem, var(--kumkum) 0 calc(0.75rem + 2px), transparent 0 calc(100% - 0.75rem - 2px), var(--kumkum) 0 calc(100% - 0.75rem), transparent 0),
+    linear-gradient(93deg, var(--bhagwa-deep), var(--bhagwa) 16%, #fb9c33 40%, var(--bhagwa) 63%, #fba03a 84%, #ea7718);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 4rem), 0 100%);
+  transform: translateY(-103%);
+  visibility: hidden;
+  transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 1.1s;
+}
+.reveal.on { transform: none; visibility: visible; transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s; }
+.lead { font-size: 1.1875rem; line-height: 1.35; text-wrap: balance; }
+.dear { font: 400 1.75rem/1.1 var(--display); margin-bottom: 0.5rem; }
+.names { margin: 0.5rem 0 0.625rem; font: 400 clamp(3rem, 5vw, 3.75rem)/0.95 var(--display); }
+.go {
+  display: block;
+  width: 7.25rem;
+  height: 7.25rem;
+  margin: 1.375rem auto 0.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--kumkum) 0 57%, var(--flame) 58% 62%, var(--kumkum) 63%);
+  color: #ffe9b0;
+  font: 400 2.875rem/1 var(--display);
+  padding-top: 0.2em;
+}
+.ready .go { animation: call 1.8s ease-in-out infinite; }
+@keyframes call { 50% { box-shadow: 0 0 0 0.75rem rgb(138 15 27 / 0.22); } }
+@media (hover: hover) { .go:hover { background: radial-gradient(circle, #a81523 0 57%, var(--flame) 58% 62%, var(--kumkum) 63%); } }
+.waiting .go { cursor: progress; animation: turn 1.4s linear infinite; }
+@keyframes turn { from { box-shadow: 0 -0.625rem 0 -0.25rem var(--flame); } 25% { box-shadow: 0.625rem 0 0 -0.25rem var(--flame); } 50% { box-shadow: 0 0.625rem 0 -0.25rem var(--flame); } 75% { box-shadow: -0.625rem 0 0 -0.25rem var(--flame); } to { box-shadow: 0 -0.625rem 0 -0.25rem var(--flame); } }
+.quiet { min-height: 2.75rem; padding: 0.25rem 0.75rem; border: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* What stays on the screen. */
+.corner {
+  position: fixed;
+  z-index: 6;
+  top: calc(0.75rem + env(safe-area-inset-top));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.875rem;
+  border: 0;
+  background: var(--night);
+  color: #ffe0a0;
+  text-decoration: none;
+}
+.corner.home { left: 1rem; font: 400 1.375rem/1 var(--display); padding-top: 0.4rem; transform: translateY(-5rem); visibility: hidden; transition: transform var(--rise), visibility 0s 0.8s; }
+.started .corner.home { transform: none; visibility: visible; transition: transform var(--rise), visibility 0s; }
+.corner.sound { right: 1rem; }
+.bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 0.875rem; }
+.bars i { width: 3px; height: 35%; background: currentColor; }
+.bars i:nth-child(2) { height: 80%; }
+.bars i:nth-child(3) { height: 55%; }
+.sound:not(.playing) .bars { opacity: 0.5; }
+.playing .bars i { animation: bar 0.8s ease-in-out infinite alternate; }
+.bars i:nth-child(2) { animation-delay: -0.4s !important; }
+.bars i:nth-child(3) { animation-delay: -0.65s !important; }
+@keyframes bar { to { height: 100%; } }
+
+/* One flame for each chapter. Those behind the guest stay lit. */
+.lamps { position: fixed; z-index: 4; right: 0.25rem; top: 50%; display: flex; flex-direction: column; transform: translate(4rem, -50%); transition: transform var(--rise); }
+.started .lamps { transform: translate(0, -50%); }
+.lamps a { position: relative; display: grid; place-items: center; width: 2rem; height: 2rem; }
+.lamps a::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.75rem;
+  border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
+  background: rgb(16 26 58 / 0.75);
+  box-shadow: 0 0 0 1.5px #ffe0a0;
+  transition: transform 0.3s, background 0.3s;
+}
+.lamps .past::before { background: var(--flame); }
+.lamps .here::before { background: #fff3c9; box-shadow: 0 0 0 2px var(--bhagwa), 0 0 14px 5px rgb(255 160 60 / 0.75); transform: scale(1.35); }
+.lamps span { position: absolute; right: 100%; padding: 0.125rem 0.625rem; background: var(--night); color: #ffe0a0; white-space: nowrap; opacity: 0; pointer-events: none; }
+.lamps a:focus-visible span { opacity: 1; }
+@media (hover: hover) { .lamps a:hover span { opacity: 1; } }
+@media (max-height: 30rem) { .lamps { display: none; } }
+
+/* The guide: always in the same place, always naming what comes next. */
+.guide {
+  position: fixed;
+  z-index: 5;
+  inset-inline: 0;
+  bottom: var(--foot);
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  min-height: 3.25rem;
+  margin-inline: auto;
+  padding: 0.5rem 1.75rem;
+  border: 0;
+  background:
+    linear-gradient(var(--flame) 0 0) 0 100% / calc(var(--wait, 0) * 100%) 0.25rem no-repeat,
+    var(--kumkum);
+  color: #ffe9b0;
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  clip-path: polygon(0.875rem 0, calc(100% - 0.875rem) 0, 100% 50%, calc(100% - 0.875rem) 100%, 0.875rem 100%, 0 50%);
+  transform: translateY(8rem);
+  visibility: hidden;
+  transition: transform var(--rise), background-color 0.3s, visibility 0s 0.8s;
+}
+.guide.on { transform: none; visibility: visible; transition: transform var(--rise), background-color 0.3s, visibility 0s; }
+.guide.walking { background-color: var(--night); font-weight: 400; font-size: 1rem; }
+@media (hover: hover) { .guide:hover { background-color: #a81523; } .guide.walking:hover { background-color: #1d2c5e; } }
+
+/* A curtain for long leaps. */
+.veil { position: fixed; z-index: 7; inset: 0; pointer-events: none; overflow: hidden; }
+.veil i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  background:
+    linear-gradient(var(--flame) 0 0) 0 calc(100% - 1.5rem) / 100% 0.375rem no-repeat,
+    repeating-linear-gradient(90deg, #4c060e 0, #8a0f1b 2.2vw, #a81826 3.4vw, #6b0a15 5vw, #4c060e 6vw);
+  transition: transform 0.7s cubic-bezier(0.6, 0, 0.3, 1);
+}
+.veil i:first-child { left: 0; transform: translateX(-101%); }
+.veil i:last-child { right: 0; transform: translateX(101%); }
+.veil.closed i { transform: none; }
+
+/* Turmeric paper printed in kumkum. On a phone it lies above the guide; on a wide screen it stands at the right. */
+.sheet {
+  --edge: 0.5rem;
+  position: absolute;
+  inset-inline: 0.75rem;
+  bottom: var(--above);
+  max-height: calc(100% - var(--above) - 4.5rem - env(safe-area-inset-top));
+  padding: 1.375rem 1.25rem 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--kumkum) transparent;
+  background: linear-gradient(170deg, var(--haldi-light), var(--haldi) 60%);
+  color: var(--kumkum-deep);
+  outline: 2px solid var(--kumkum);
+  outline-offset: calc(-1 * var(--edge));
+  user-select: text;
+  -webkit-user-select: text;
+  transform: translateY(calc(100% + 9rem));
+  visibility: hidden;
+  transition: transform var(--rise), visibility 0s 0.8s;
+}
+.sheet.on { transform: none; visibility: visible; transition: transform var(--rise), visibility 0s; }
+.sheet .title { color: var(--kumkum); }
+.sheet .text { margin-top: 0.25rem; }
+.sheet > .ways, .thanks > .ways { margin-top: 0.875rem; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 0.1875rem 1rem; margin-top: 0.75rem; font-size: 1.125rem; line-height: 1.3; }
+.facts dt { font-weight: 600; }
+.map { height: clamp(9rem, 26vh, 15rem); margin-top: 0.75rem; background: #e9c97c; border: 2px solid var(--kumkum); }
+.map iframe { display: block; width: 100%; height: 100%; border: 0; }
+.done { inset: auto auto 40% 50%; translate: -50% 0; font: 400 2rem/1 var(--display); text-align: center; }
+
+.contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1rem; padding: 0.875rem 0 0; border-top: 2px solid var(--kumkum); list-style: none; }
+.contact h3 { font: 400 1.375rem/1.05 var(--display); }
+.number { display: inline-block; padding: 0.25rem 0; color: inherit; font-size: 1rem; }
+.contact .ways { gap: 0.375rem; }
+.contact .chip { flex: 1; padding-inline: 0.5rem; }
+
+@media (min-width: 48rem) and (min-height: 30rem) {
+  .sheet { inset-inline: auto clamp(3.5rem, 7vw, 8rem); bottom: 50%; width: 25.5rem; max-height: calc(100% - 7rem); padding: 1.875rem 1.75rem 1.75rem; transform: translate(calc(100% + 9rem), 50%); }
+  .sheet.on { transform: translateY(50%); }
+  .sheet .title { font-size: 2.75rem; }
+  .sheet.done { inset: auto auto 45% 50%; width: auto; }
+}
+
+/* The invitation. Its two doors carry the mandir in print, and open outward. */
+.card {
+  --open: 0;
+  position: absolute;
+  left: 50%;
+  top: calc((100% - var(--above) + 3.75rem + env(safe-area-inset-top)) / 2);
+  height: min(100% - var(--above) - 4.75rem - env(safe-area-inset-top), 42rem);
+  width: min(100% - 2.75rem, 28rem);
+  perspective: 110rem;
+  color: var(--kumkum);
+  transform: translate(-50%, calc(-50% + 110vh));
+  visibility: hidden;
+  transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 1.1s;
+}
+.card.on { transform: translate(-50%, -50%); visibility: visible; transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s; }
+.paper {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  background: radial-gradient(circle at 50% 30%, var(--haldi-light), var(--haldi) 75%);
+  outline: 2px solid var(--kumkum);
+  outline-offset: -0.625rem;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.page { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: clamp(1.125rem, 3vh, 1.75rem) 1.5rem; text-align: center; }
+.mark { width: clamp(4rem, 13vh, 8rem); height: auto; }
+.shlok { font: 400 1.5rem/1.2 var(--display); margin: 0.125rem 0 clamp(0.25rem, 1.2vh, 0.75rem); }
+.ask { max-width: 20rem; font-size: 1.125rem; line-height: 1.35; text-wrap: balance; color: var(--kumkum-deep); }
+.couple { margin: clamp(0.375rem, 1.4vh, 0.75rem) 0 clamp(0.375rem, 1.4vh, 0.875rem); font: 400 min(clamp(3.25rem, 15vw, 4.75rem), 9.5vh)/0.86 var(--display); }
+.couple span { display: block; }
+.couple .and { font-size: 0.55em; line-height: 0.95; }
+.when { font: 400 1.75rem/1.05 var(--display); }
+.at { margin-top: 0.125rem; font-size: 1.125rem; line-height: 1.35; color: var(--kumkum-deep); }
+.page .ways { justify-content: center; margin-top: clamp(0.625rem, 2vh, 1.125rem); }
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.front, .back { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; background: linear-gradient(90deg, #ffdc6c, var(--haldi)); }
+.door svg { position: absolute; top: 0; width: 200%; height: 100%; }
+.back { display: grid; place-items: center; padding: 2rem; transform: rotateY(180deg); outline: 2px solid var(--kumkum); outline-offset: -0.625rem; font: 400 clamp(1.75rem, 2.4vw, 2.25rem)/1.4 var(--display); text-align: center; }
+.door.left { left: 0; transform-origin: left; transform: rotateY(calc(var(--open) * -158deg)); }
+.door.right { right: 0; transform-origin: right; transform: rotateY(calc(var(--open) * 158deg)); }
+.door.left svg { left: 0; }
+.door.right svg { right: 0; }
+/* The fold is in shadow. */
+.left .back { background: linear-gradient(270deg, #d9a02e, var(--haldi) 22%); }
+.right .back { background: linear-gradient(90deg, #d9a02e, var(--haldi) 22%); }
+
+/* Under the numbers of the countdown. */
+.unit { position: absolute; left: 0; top: 0; color: #ffe2a0; font: 400 clamp(1.375rem, 3vw, 2.25rem)/1 var(--display); text-shadow: 0 1px 8px #000, 0 0 2px #000; opacity: 0; transition: opacity 0.6s; pointer-events: none; }
+.unit.on { opacity: 1; }
+
+/* The photographs. */
+.plate {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--above) + 4rem);
+  padding: 0.5rem 1.5rem 0.25rem;
+  background: var(--haldi);
+  color: var(--kumkum);
+  font: 400 clamp(1.625rem, 6vw, 2.25rem)/1.1 var(--display);
+  white-space: nowrap;
+  transform: translate(-50%, 1rem);
+  opacity: 0;
+  transition: opacity 0.35s, transform 0.35s;
+  pointer-events: none;
+}
+.plate.on { opacity: 1; transform: translate(-50%, 0); }
+.look { position: absolute; left: 50%; bottom: var(--above); transform: translate(-50%, 12rem); visibility: hidden; transition: transform var(--rise), visibility 0s 0.8s; }
+.look.on, .look.on:active { transform: translate(-50%, 0); visibility: visible; transition: transform var(--rise), visibility 0s; }
+.large { width: min(94vw, 34rem); max-height: 96vh; margin: auto; padding: 0.875rem; border: 0; background: var(--haldi); color: var(--kumkum); }
+.large::backdrop { background: rgb(8 12 32 / 0.9); }
+.large[open] { animation: grow 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes grow { from { transform: scale(0.86); opacity: 0; } }
+.large img { display: block; width: 100%; max-height: 74vh; object-fit: contain; background: #2a0a0c; }
+.large .title { margin: 0.75rem 0 0.5rem; }
+.large .chip { flex: 1; }
+
+/* The reply. */
+.reply-form { display: grid; gap: 0.875rem; margin-top: 0.875rem; }
+.reply-form fieldset { min-width: 0; padding: 0; border: 0; }
+.attending { display: grid; gap: 0.875rem; }
+.label { font-weight: 600; }
+.field { display: grid; gap: 0.125rem; }
+.field input, .field textarea { width: 100%; min-height: 2.875rem; padding: 0.5rem 0.75rem; border: 2px solid var(--kumkum); border-radius: 0; background: #fff8dd; user-select: text; -webkit-user-select: text; }
+.field textarea { resize: none; field-sizing: content; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.25rem; }
+.choice { position: relative; cursor: pointer; }
+.choice input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.choice span { display: grid; place-items: center; min-height: 2.75rem; padding: 0.375rem 0.8125rem; border: 2px solid var(--kumkum); line-height: 1.2; transition: background 0.2s, color 0.2s; }
+.choice input:checked + span { background: var(--kumkum); color: #ffe9b0; }
+.choice input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+.stepper { display: flex; align-items: center; gap: 0.75rem; }
+.stepper .label { margin-right: auto; }
+.stepper output { min-width: 1.6ch; padding-top: 0.15em; text-align: center; font-size: 2rem; }
+.stepper .chip { width: 2.875rem; padding: 0; font-size: 1.375rem; }
+.problem { padding: 0.5rem 0.75rem; background: var(--kumkum); color: #ffe9b0; font-weight: 600; }
+.problem:empty { display: none; }
+/* It stays in reach while the form scrolls, on paper of its own. */
+.reply-form > .strong { position: sticky; z-index: 1; bottom: 0; width: 100%; white-space: normal; box-shadow: 0 0 0 0.5rem var(--haldi), 0 1.5rem 0 0.5rem var(--haldi); }
+.thanks > .text + .text:empty { display: none; }
+
+/* On an upright screen the flag hangs along the foot, clear of the mandir, and the sheets need the edge where the flames sit. */
+@media (orientation: portrait) {
+  body:has(.sheet.on, .card.on) .lamps { transform: translate(4rem, -50%); }
+  .written { top: 17%; font-size: clamp(4rem, 21.5vw, 6.5rem); }
+  .reveal {
+    inset: auto 0 0;
+    width: auto;
+    padding: 2.25rem 1.25rem calc(0.625rem + env(safe-area-inset-bottom));
+    background:
+      linear-gradient(var(--kumkum) 0 0) 0 1.375rem / 100% 2px no-repeat,
+      linear-gradient(93deg, var(--bhagwa-deep), var(--bhagwa) 16%, #fb9c33 40%, var(--bhagwa) 63%, #fba03a 84%, #ea7718);
+    clip-path: none;
+    /* The scalloped edge of a toran. */
+    mask: radial-gradient(1rem 0.875rem at 50% 0.875rem, #000 98%, transparent) 50% 0 / 2rem 0.9rem repeat-x, linear-gradient(#000 0 0) 0 0.875rem / 100% 100% no-repeat;
+    transform: translateY(103%);
+  }
+  .lead { font-size: 1.125rem; line-height: 1.3; }
+  .names { margin: 0.25rem 0 0.375rem; font-size: clamp(2.75rem, 13.5vw, 3.5rem); }
+  .go { width: 5.75rem; height: 5.75rem; margin: 0.75rem auto 0.125rem; font-size: 2.375rem; }
+  .contacts { grid-template-columns: 1fr 1fr; }
+}
+/* Beside the buttons there is room for the flag, clear of the murtis. */
+@media (min-width: 80rem) and (min-height: 30rem) {
+  .caption { max-width: 30rem; }
+  .caption.low { bottom: calc(var(--foot) + 0.75rem); }
+}
+/* A phone held sideways: words at the left, what can be pressed at the right, and the murtis between them. */
+@media (max-height: 30rem) and (min-width: 35rem) {
+  :root { --foot: calc(0.625rem + env(safe-area-inset-bottom)); --above: calc(4.625rem + env(safe-area-inset-bottom)); font-size: 87.5%; }
+  .written { top: 8%; font-size: 5rem; }
+  .reveal { left: 1.5rem; width: 19rem; padding: 1.25rem 1.5rem 4.25rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 3rem), 0 100%); }
+  .lead { font-size: 1.125rem; line-height: 1.25; }
+  .names { margin: 0.25rem 0; font-size: 2.5rem; line-height: 0.9; }
+  .go { width: 5rem; height: 5rem; margin: 0.75rem auto 0; font-size: 2.125rem; }
+  .guide { margin-inline: auto calc(1rem + env(safe-area-inset-right)); }
+  .dock { flex-direction: column; align-items: flex-end; }
+  .caption.low { bottom: var(--foot); max-width: 20rem; padding-right: 3.25rem; }
+  .hindi { font-size: 1.875rem; }
+  .caption .text { font-size: 1.0625rem; }
+  /* What is to be read stands at the right, so the guide makes room. */
+  body:has(.sheet.on, .unit.on) .guide { margin-inline: calc(1rem + env(safe-area-inset-left)) auto; }
+  .sheet { inset: auto calc(1rem + env(safe-area-inset-right)) 0.75rem auto; width: 27rem; max-height: calc(100% - 4.75rem); transform: translateY(calc(100% + 2rem)); }
+  .sheet .title { font-size: 2.25rem; }
+  .sheet.done { inset: auto auto 40% 50%; width: auto; }
+  .reply-form > .strong { position: static; box-shadow: none; }
+  /* The card is wide here, with the names beside the blessing. */
+  .card { width: min(100% - 2.75rem, 44rem); }
+  .page { display: block; columns: 2; column-gap: 1.5rem; padding: 1.25rem 1.5rem; }
+  .page > * { margin-inline: auto; break-inside: avoid; }
+  .mark { display: block; width: 6rem; }
+  .couple { break-before: column; margin-top: 0; font-size: 2.75rem; }
+  .back { font-size: 0; }
+  .plate { bottom: calc(var(--foot) + 3.5rem); font-size: 1.625rem; }
+  .look { bottom: var(--foot); }
+  .large img { max-height: 58vh; }
+}
+
+.plain { max-width: 40rem; margin-inline: auto; padding: 3rem 1.5rem; background: var(--haldi); color: var(--kumkum-deep); }
+.plain .title { margin-top: 1.5rem; }
+.plain .chip { margin-top: 1.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}

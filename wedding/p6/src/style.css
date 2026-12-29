@@ -1,0 +1,96 @@
+@import '@fontsource-variable/instrument-sans/wdth.css';
+
+:root {
+  --bone: #e6e1d4;
+  --ink: #20292e;
+  --slate: #67757a;
+  --accent: #e2642a;
+  --door: #c5dbe2;
+  --edge: clamp(1rem, 3.4vw, 3rem);
+  font-family: 'Instrument Sans Variable', 'Segoe UI', sans-serif;
+  color: var(--bone);
+  background: #1b2429;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scrollbar-color: var(--slate) #1b2429; }
+body { overflow-x: hidden; }
+#stage { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; display: block; touch-action: pan-y; cursor: grab; }
+#stage.held { cursor: grabbing; }
+
+/* The page is only a tall track: scrolling it moves the camera. */
+#walk { position: relative; pointer-events: none; }
+#walk section { height: 150vh; }
+#walk section:last-child { height: 100vh; }
+
+.note {
+  position: fixed; left: var(--edge); bottom: calc(8.6rem + env(safe-area-inset-bottom)); width: min(25rem, calc(100vw - 2 * var(--edge)));
+  opacity: 0; translate: 0 0.7rem; transition: opacity 0.35s, translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); pointer-events: none;
+  text-shadow: 0 0 1.4rem rgb(16 24 28 / 0.85), 0 1px 2px rgb(16 24 28 / 0.6);
+}
+.note.on { opacity: 1; translate: 0 0; }
+/* Shade behind the words, so that they read over the bright door too. */
+.note::before { content: ''; position: absolute; z-index: -1; left: calc(-1 * var(--edge)); bottom: calc(-8.6rem - env(safe-area-inset-bottom)); width: min(54rem, 100vw); height: 38rem; background: radial-gradient(ellipse farthest-side at 0 100%, rgb(14 21 25 / 0.86), rgb(14 21 25 / 0.62) 38%, rgb(14 21 25 / 0.22) 70%, transparent); }
+.note h1, .note h2 { font-stretch: 75%; font-weight: 700; line-height: 0.95; letter-spacing: -0.012em; text-wrap: balance; }
+.note h1 { font-size: clamp(3rem, 8.4vw, 6.4rem); margin-left: -0.04em; }
+.note h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
+.note p { margin-top: 0.7rem; font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.45; max-width: 34ch; }
+
+/* Controls look like the painted equipment tags on the suit. */
+#panel { position: fixed; left: var(--edge); right: var(--edge); bottom: calc(1.4rem + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.45rem; pointer-events: none; opacity: 0; transition: opacity 0.6s; }
+#panel.on { opacity: 1; }
+#panel button { pointer-events: auto; }
+button { font: inherit; border: 0; cursor: pointer; }
+.act {
+  min-height: 2.9rem; padding: 0.55rem 1.1rem 0.6rem 0.95rem; font-size: 1.02rem; font-weight: 640; font-stretch: 88%; color: var(--ink); background: var(--bone);
+  clip-path: polygon(0 0, calc(100% - 0.62rem) 0, 100% 0.62rem, 100% 100%, 0.62rem 100%, 0 calc(100% - 0.62rem)); transition: background 0.15s, color 0.15s, translate 0.15s;
+}
+.act:hover { background: #fffaf0; }
+.act:active { translate: 0 2px; }
+.act[aria-pressed='true'] { background: var(--accent); color: #1d120b; }
+.act:disabled { opacity: 0.45; cursor: default; }
+.plain { margin-left: auto; min-height: 2.9rem; padding: 0.4rem 0.7rem; color: var(--bone); background: rgb(27 36 41 / 0.62); font-size: 0.95rem; }
+:focus-visible { outline: 3px solid var(--door); outline-offset: 3px; }
+.act:focus-visible { outline: 0; background: var(--door); }
+
+/* The three heroes, named across the top like bay signs. */
+#cast { position: fixed; z-index: 1; left: var(--edge); top: calc(1.1rem + env(safe-area-inset-top)); display: flex; gap: clamp(1rem, 2.6vw, 2.4rem); opacity: 0; transition: opacity 0.6s; }
+#cast.on { opacity: 1; }
+#cast::before { content: ''; position: absolute; z-index: -1; left: calc(-1 * var(--edge)); top: -4rem; width: min(46rem, 100vw); height: 14rem; background: radial-gradient(ellipse farthest-side at 0 30%, rgb(14 21 25 / 0.8), rgb(14 21 25 / 0.5) 45%, transparent); pointer-events: none; }
+.hero { position: relative; min-height: 2.9rem; padding: 0 0 0.5rem; text-align: left; color: #c3ccce; background: none; text-shadow: 0 1px 3px rgb(16 24 28 / 0.7); transition: color 0.15s; }
+.hero b { display: block; font-size: 1.62rem; font-weight: 700; font-stretch: 75%; line-height: 1.1; }
+.hero span { font-size: 0.92rem; line-height: 1.2; }
+.hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 0.24rem; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+.hero:hover, .hero[aria-pressed='true'] { color: #fffaf0; }
+.hero[aria-pressed='true']::after { transform: none; }
+.hero.coming::after { background: var(--bone); animation: coming 0.9s ease-in-out infinite alternate; }
+@keyframes coming { from { transform: scaleX(0.12); } to { transform: scaleX(0.8); } }
+#dip { position: fixed; inset: 0; background: #10171a; opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+#dip.on { opacity: 1; transition-duration: 0.22s; }
+#news { position: fixed; left: var(--edge); top: calc(6rem + env(safe-area-inset-top)); max-width: 32ch; padding: 0.7rem 1rem; color: var(--ink); background: var(--bone); clip-path: inset(50%); }
+#news.on { clip-path: none; }
+
+#stats { position: fixed; right: var(--edge); bottom: calc(5rem + env(safe-area-inset-bottom)); padding: 0.8rem 1rem; background: rgb(27 36 41 / 0.86); font-size: 0.9rem; line-height: 1.5; display: none; font-variant-numeric: tabular-nums; }
+#stats.on { display: grid; grid-template-columns: auto auto; column-gap: 1.2rem; }
+#stats dd { text-align: right; }
+#stats dt { color: #b6c1c4; }
+
+#gate { position: fixed; inset: 0; display: grid; place-content: center; justify-items: start; gap: 0.9rem; background: #1b2429; transition: opacity 0.9s, visibility 0.9s; padding: var(--edge); }
+#gate.gone { opacity: 0; visibility: hidden; }
+#gate p { font-stretch: 80%; font-weight: 600; font-size: 1.3rem; max-width: 36ch; }
+#gate i { display: block; width: min(20rem, 70vw); height: 0.5rem; background: #35434a; }
+#gate i::after { content: ''; display: block; height: 100%; width: 100%; background: var(--accent); transform: scaleX(var(--done, 0)); transform-origin: left; transition: transform 0.3s; }
+
+@media (max-width: 720px) {
+  .note { bottom: calc(10.6rem + env(safe-area-inset-bottom)); }
+  .act { min-height: 2.75rem; padding-inline: 0.8rem 0.95rem; font-size: 0.98rem; }
+  #panel { gap: 0.38rem; bottom: calc(0.9rem + env(safe-area-inset-bottom)); }
+  #stats { bottom: auto; top: calc(6rem + env(safe-area-inset-top)); }
+  #cast { gap: 1.1rem; }
+  #cast::before { height: 11rem; background: linear-gradient(rgb(14 21 25 / 0.86) 45%, rgb(14 21 25 / 0.6) 72%, transparent); }
+  .hero b { font-size: 1.45rem; }
+  .hero span { font-size: 0.86rem; }
+}
+@media (max-width: 350px) { #cast { gap: 0.8rem; } .hero span { font-size: 0.8rem; } }
+@media (max-height: 520px) { .note { bottom: 5.4rem; } .note h1 { font-size: 2.6rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::after { transition-duration: 0.01s !important; } .hero.coming::after { animation: none; transform: scaleX(0.5); } }

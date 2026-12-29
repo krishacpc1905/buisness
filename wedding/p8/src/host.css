@@ -1,0 +1,26 @@
+@import './type.css';
+:root { --ground: var(--earth); --words: var(--ink); --loud: var(--ink); --fine: #7f8bb0; }
+body { background: var(--earth); }
+main { max-width: 1060px; margin: 0 auto; padding: 36px 20px 80px; }
+h1 { font-size: clamp(1.8rem, 6vw, 2.8rem); }
+.press { background: var(--navy); color: var(--pearl); --silver: #5a6a9c; }
+form.enter { max-width: 24em; margin-top: 26px; }
+label { font-weight: 700; }
+input { display: block; width: 100%; min-height: 50px; margin: 8px 0 18px; padding: .5em .8em; background: #fff; border: 1.5px solid #7f8bb0; border-radius: 6px; }
+.trouble { color: #9c1626; font-weight: 700; margin: 0 0 16px; }
+.totals { margin: 18px 0 6px; font-size: 1.4rem; } .totals strong { font: 700 2rem/1 var(--read); font-variant-numeric: lining-nums; }
+.each { display: flex; flex-wrap: wrap; gap: 4px 26px; padding: 0; } .each b { font-weight: 700; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin: 22px 0 18px; } .bar input { width: min(320px, 100%); margin: 0; }
+.scroll { overflow-x: auto; margin: 0 -20px; padding: 0 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 1.15rem; line-height: 1.4; }
+th { text-align: start; font-weight: 700; border-bottom: 2px solid var(--ink); padding: 8px 14px 8px 0; white-space: nowrap; }
+td { vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid #b4bfda; }
+td.name { font-weight: 700; min-width: 9em; overflow-wrap: anywhere; } td.name small { display: block; font-weight: 400; }
+td.message { white-space: pre-line; overflow-wrap: anywhere; min-width: 14em; } td.when { white-space: nowrap; }
+tr.no td { color: #59648c; }
+dialog { max-width: 26em; padding: 26px; border: 0; border-radius: 8px; background: #fff; color: var(--ink); } dialog::backdrop { background: rgb(10 18 51 / .6); }
+dialog p { margin-bottom: 20px; }
+@media (max-width: 720px) {
+  table, tbody, tr, td { display: block; } thead { display: none; } tr { padding: 14px 0; border-bottom: 1px solid #b4bfda; } td { border: 0; padding: 2px 0; }
+  td[data-label]:not(:empty)::before { content: attr(data-label) ': '; font-weight: 700; }
+}

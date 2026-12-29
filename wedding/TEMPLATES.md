@@ -31,3 +31,15 @@ All three templates upgrade the reference site with a **3D Wax Seal Envelope Gat
 
 > **Note:** On PowerShell systems where `npm.ps1` is blocked by execution policy, use `npm.cmd` (as shown above).
 > All three frontends proxy `/api` requests to `http://localhost:4000` automatically via `vite.config.ts`.
+
+## `p9`: Ram Darbar, Ayodhya (3D walkthrough)
+
+A guided walk through a 3D Ayodhya mandir: Shri Ganesh, the Ram Darbar, then the invitation card, celebrations, countdown, photographs and reply. The wedding itself is in Adajan, Surat. It keeps its own replies and does not need the shared backend.
+
+| Folder | Couple & Date | Aesthetic Theme | Dev Port | Edit |
+| --- | --- | --- | --- | --- |
+| **`p9`** | Raghav & Vaidehi (sample) · 5 Dec 2027 (sample) · Adajan, Surat | **Saffron flags, turmeric paper, carved sandstone** | `5182` | `p9/src/wedding.ts` |
+
+```powershell
+cd p9; npm.cmd run dev
+```

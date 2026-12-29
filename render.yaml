@@ -1,0 +1,20 @@
+# Render reads this to create the homepage: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: liveitin-weddings
+    runtime: static
+    branch: homepage
+    rootDir: wedding/home
+    # There is nothing to build. This only leaves out the files for working on the page.
+    buildCommand: rm -rf tools README.md vercel.json .vercelignore
+    staticPublishPath: .
+    headers:
+      - path: /fonts/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /clips/*
+        name: Cache-Control
+        value: public, max-age=86400
+      - path: /images/*
+        name: Cache-Control
+        value: public, max-age=86400

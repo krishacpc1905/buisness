@@ -1,0 +1,38 @@
+{
+  "name": "p8-written-in-the-stars",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "test": "node --test --test-reporter=spec tests/*.test.ts",
+    "build": "tsc --noEmit && vite build",
+    "build:vercel": "tsc --noEmit && node tools/vercel.ts",
+    "start": "node server/node.ts",
+    "passcode": "node tools/passcode.ts",
+    "sky": "node tools/sky.ts",
+    "photos": "node tools/photos.ts"
+  },
+  "dependencies": {
+    "postgres": "^3.4.12"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-socket": "^0.3.5",
+    "@fontsource-variable/kalnia": "^6.0.0",
+    "@fontsource/alegreya-sans": "^6.0.1",
+    "@fontsource/gotu": "^6.0.1",
+    "@fontsource/kalnia": "^6.0.0",
+    "@fontsource/tiro-devanagari-hindi": "^6.0.1",
+    "@types/node": "^26.6.12",
+    "opentype.js": "^2.0.2",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "wawoff2": "^2.0.1"
+  }
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="seal" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#198261"/>
+      <stop offset="55%" stop-color="#0a4a36"/>
+      <stop offset="100%" stop-color="#031c14"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf1d4"/>
+      <stop offset="50%" stop-color="#d5ae52"/>
+      <stop offset="100%" stop-color="#906b17"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="29" fill="url(#seal)" stroke="url(#gold)" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="22" fill="none" stroke="url(#gold)" stroke-width="1" stroke-dasharray="2 2.5"/>
+  <text x="32" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="700" fill="url(#gold)">R&amp;K</text>
+</svg>

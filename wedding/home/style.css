@@ -1,0 +1,248 @@
+/* live it in: one dark blue, quiet neutrals and a lot of room. Hind Vadodara throughout; Shrikhand, the logo's kind of letter, for one word. */
+@font-face { font-family: Shrikhand; src: url(fonts/shrikhand.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Hind; src: url(fonts/hind-vadodara-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Hind; src: url(fonts/hind-vadodara-600.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+
+/* The grid. Every part of the page stands on it, and these are its only numbers.
+   With tools/serve.mjs running, press G on the page to see the columns. */
+:root {
+  --columns: 4; --gutter: 24px; --margin: 20px;
+  --widest: 1776px; /* The columns stop growing at a 1920 px window. */
+  --line: 26em; /* Keeps a line of text under 65 characters. */
+  /* Type. The first screen uses headline, body and label; title is for the sections below it. Nothing else sets a size. */
+  --headline: clamp(2.75rem, min(1.9rem + 6.3vw, 15vh), 7.5rem); /* Smaller from 900 px, where the glass cards stand beside it. */
+  --title: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+  --body: 1.125rem;
+  --label: .9375rem;
+  --tight: 1.05; --open: 1.5; /* Line height: large text, reading text. */
+  --pull: -.03em; /* Letter spacing of large text. */
+  --s4: 4px; --s8: 8px; --s16: 16px; --s24: 24px; --s48: 48px; --s96: 96px;
+  /* Color. Blue is only for the main button, for what is hovered, pressed or focused, and for one heart on a screen.
+     The other four are neutrals with a little of the blue in them. */
+  --light: #f5f7fc; --dark: #161b2c; --middle: #858da3;
+  --accent: #16317f; --background: var(--light); --text: var(--dark); --soft: #525a72; --rule: var(--middle);
+  /* Reactions. Every button, link and card uses this one timing and curve. --over, --over-main and --tint are the hover colors. */
+  --pace: 150ms; --curve: cubic-bezier(.2, .7, .2, 1); --press: .97; --nudge: 2px;
+  --over: var(--accent); --over-main: #31498e; --tint: rgb(22 49 127 / .08);
+}
+/* The same names on dark: the first screen, and everything in the window until the background has turned light enough.
+   script.js sets data-tone from the scroll position. In between ("turn") the background is still greyish, so quiet text waits. */
+:root:not(.moving) .hero, :root[data-tone=dark] { --background: var(--dark); --text: var(--light); --accent: var(--light); --soft: var(--light); --rule: var(--light); --under: rgb(245 247 252 / .45); --over: var(--light); --over-main: #dadfed; --tint: rgb(22 27 44 / .35); }
+:root[data-tone=turn] { --soft: var(--dark); --rule: var(--dark); --under: rgb(22 27 44 / .45); --over: var(--dark); --tint: rgb(245 247 252 / .16); }
+@media (min-width: 900px) { :root { --columns: 12; --margin: 72px; --headline: clamp(3.5rem, min(.4rem + 6.6vw, (100vh - 20.5rem) / 4.6), 7rem); } }
+.hero, .websites, .contact, footer { padding-inline: var(--margin); }
+.cols { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); column-gap: var(--gutter); width: 100%; max-width: var(--widest); margin-inline: auto; }
+:where(.cols) > * { grid-column: 1 / -1; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--light); color: var(--text); font: 400 var(--body)/var(--open) Hind, 'Segoe UI', sans-serif; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+p { max-width: var(--line); text-wrap: pretty; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+h1, h2, .yours span { line-height: var(--tight); letter-spacing: var(--pull); }
+h1, h2 { margin-left: -.04em; } /* Large letters carry a little space in front; this puts them back on the column line. */
+h1 { font-size: var(--headline); }
+h2, .yours span { font-size: var(--title); }
+h3 { font-size: var(--body); }
+nav, label, dt, .plain, .link, .note, .sample, .status, .wrong, .foot a, .site .button { font-size: var(--label); }
+.accent { font-family: Shrikhand, Georgia, serif; font-weight: 400; }
+a { color: inherit; text-underline-offset: var(--s4); }
+img, svg, video { display: block; }
+[hidden] { display: none !important; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.skip { position: absolute; left: var(--margin); top: calc(-1 * var(--s96)); z-index: 5; padding: var(--s8) var(--s16); border-radius: 99px; background: var(--accent); color: var(--background); }
+.skip:focus { top: var(--s16); }
+
+/* Buttons: round, like the ends of the letters. */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s8) var(--s16); max-width: none; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: var(--s8); min-height: 48px; padding: 0 var(--s24); border: 2px solid var(--rule); border-radius: 99px; background: none; color: var(--text); font-family: inherit; font-size: var(--body); font-weight: 600; line-height: inherit; text-align: center; text-decoration: none; cursor: pointer; }
+.button.main { border-color: var(--accent); background: var(--accent); color: var(--background); }
+.switching *, .switching *::after { transition: none !important; } /* The colors change over at once, with nothing in between. */
+.link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font-family: inherit; font-weight: 600; line-height: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--under, var(--rule)); text-underline-offset: var(--s4); cursor: pointer; }
+
+/* Reactions. Press: smaller at once, then softly back. */
+.button, .link, .plain, nav a, dd a, .foot a, .picture { --back: var(--pace); transition: color var(--pace) var(--curve), background-color var(--pace) var(--curve), border-color var(--pace) var(--curve), text-decoration-color var(--pace) var(--curve), scale var(--back) var(--curve); -webkit-tap-highlight-color: transparent; }
+:is(.button, .link, .plain, nav a, dd a, .foot a, .picture):is(.pressed, :root:not(.presses) :active) { --back: 0s; scale: var(--press); }
+/* The arrow points where the button leads, and a hover moves it that way: down this page, or out of it. */
+.button { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.2v11.4M3 8.8l5 4.9 5-4.9'/%3E%3C/svg%3E"); --go: 0 var(--nudge); }
+.button:is([target=_blank], [type=submit]) { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 12.8l9.4-9.4M5 3.2h7.8V11'/%3E%3C/svg%3E"); --go: calc(var(--nudge) * .7071) calc(var(--nudge) * -.7071); }
+/* In the arrow's place, after a click that takes time. script.js sets the state. */
+:is(.button, .link)[data-state=done] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.4 8.6l3.8 3.9 7.4-8.6'/%3E%3C/svg%3E"); }
+:is(.button, .link)[data-state=failed] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2'/%3E%3C/svg%3E"); }
+.button::after, .link[data-state]::after { content: ''; flex: none; box-sizing: border-box; width: .9em; height: .9em; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; transition: translate var(--pace) var(--curve); }
+.link[data-state]::after { margin-left: var(--s8); }
+:is(.button, .link)[data-state=busy] { cursor: progress; }
+:is(.button, .link)[data-state=busy]::after { -webkit-mask: none; mask: none; background: none; border: 2px solid; border-right-color: transparent; border-radius: 50%; animation: turning .8s linear infinite; }
+@keyframes turning { to { rotate: 1turn; } }
+/* Only where there is a pointer to hover with, so nothing stays lit after a tap. A card's picture lights the button it stands for. */
+@media (hover: hover) {
+  .button:hover, .picture:hover ~ .about .button { border-color: var(--over); background: var(--tint); color: var(--over); }
+  .button.main:hover { border-color: var(--over-main); background: var(--over-main); color: var(--background); }
+  :is(.button:hover, .picture:hover ~ .about .button):not([data-state])::after { translate: var(--go); }
+  :is(.link, .plain, nav a, dd a, .foot a):hover { color: var(--over); text-decoration-color: currentColor; }
+  .yours .picture:hover { border-color: var(--over); }
+  .yours .picture:hover path { fill: var(--over-main); }
+}
+
+/* The first screen: one headline, one sentence, one button, and nothing else at their size. */
+.hero { position: relative; color: var(--text); display: grid; grid-template-rows: auto 1fr; min-height: 100vh; min-height: 100svh; }
+.bar { align-items: center; padding-top: var(--s16); }
+.bar .logo { grid-column: 1; width: clamp(76px, 8vw, 104px); }
+.bar nav { grid-column: 2 / -1; justify-self: end; display: flex; gap: var(--s16); }
+.bar nav a, .plain { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline transparent; }
+.logo { overflow: visible; }
+.word { fill: var(--text); }
+.heart { fill: var(--accent); }
+.hello { align-self: center; padding-block: var(--s48); }
+.hello p { margin-top: var(--s24); }
+.hello .actions { margin-top: var(--s48); gap: var(--s8) var(--s24); }
+.hero .button { min-height: 58px; }
+.plain { text-decoration: underline 1px var(--middle); }
+
+/* Behind everything: the dark that fades to light, and the heart from the logo, large and quiet. It stands behind the first
+   screen only, until script.js makes it the background of the window and moves it. */
+.sky { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.night { position: absolute; inset: 0; background: var(--dark); }
+.sky svg { position: absolute; left: 4%; top: 34%; width: 128%; fill: var(--middle); opacity: .12; }
+.moving .sky { position: fixed; bottom: auto; height: 100vh; height: 100lvh; }
+/* The fan of glass cards: under the words on a phone, beside them on a desktop, out to the edge of the window. */
+.fan { position: relative; height: 68vw; max-height: 480px; margin: var(--s48) calc(-1 * var(--margin)) 0; pointer-events: none; }
+.fan canvas, .fan img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.fan canvas { opacity: 0; transition: opacity .4s; }
+.fan canvas.on { opacity: 1; }
+
+/* The opening, once: the headline letter by letter, then the sentence, then the button, all in 1.2 seconds. It eases out and never bounces.
+   27 ms a letter suits these 33 letters: with a longer headline, make the step shorter or the two delays below longer.
+   The class `opening` comes from the small script under the headline and goes when the button is in. */
+.unit, .letter { display: inline-block; }
+.accent .letter:nth-child(4) { margin-left: .02em; } /* The font sets "bs" a little apart; split letters lose that. */
+@media (prefers-reduced-motion: no-preference) {
+  .opening :where(.letter, p) { animation: arrive .27s var(--curve) backwards; }
+  .opening .letter { --rise: .2em; --haze: 3px; animation-duration: .3s; animation-delay: calc(var(--i) * 27ms); }
+  .opening p { --rise: var(--s16); animation-delay: .87s; }
+  .opening .actions { animation-delay: .93s; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(var(--rise)); filter: blur(var(--haze, 0)); } }
+}
+/* The heart drops onto the i. */
+.hero .heart { transform-box: fill-box; transform-origin: 30% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero .heart { animation: drop 1.1s .35s both; }
+  @keyframes drop {
+    0% { transform: translateY(-460%) rotate(-18deg); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+    46% { transform: none; animation-timing-function: cubic-bezier(.1, .5, .4, 1); }
+    50% { transform: scale(1.22, .72); }
+    68% { transform: translateY(-46%) rotate(7deg); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+    84% { transform: scale(1.08, .9); }
+    100% { transform: none; }
+  }
+}
+
+/* The websites. A tile is some columns wide, half for the picture and half for the words, until there is room for four side by side. */
+.websites { padding-block: var(--s48); }
+.top { margin-bottom: var(--s48); }
+.top p { margin-top: var(--s8); text-wrap: balance; }
+.top .link { justify-self: start; }
+.grid { row-gap: var(--s48); }
+.site { --tile: 4; --picture: 2; display: grid; grid-column: span var(--tile); grid-template-columns: repeat(var(--tile), minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+.picture { grid-column: 1 / span var(--picture); position: relative; display: block; overflow: hidden; aspect-ratio: 540 / 944; border-radius: 24px; background: var(--middle); isolation: isolate; }
+.about { grid-column-end: -1; grid-column-start: calc(var(--picture) + 1); }
+.picture img, .picture video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.picture video { opacity: 0; transition: opacity var(--pace) var(--curve); }
+.picture video.on { opacity: 1; }
+.site .about > p { margin-top: var(--s8); color: var(--soft); }
+.site .about > .actions { margin-top: var(--s16); gap: var(--s4) var(--s16); color: var(--text); }
+.yours .picture { display: grid; place-content: center; justify-items: center; gap: var(--s16); padding: var(--s16); border: 2px solid var(--rule); background: none; color: var(--text); container-type: inline-size; text-align: center; text-decoration: none; }
+.yours svg { width: 44cqw; }
+.yours span { font-weight: 600; }
+.yours path { fill: var(--accent); transition: fill var(--pace) var(--curve); }
+.note { margin-top: var(--s48); color: var(--soft); }
+
+/* The websites, held in place for one screen of scrolling while the cards turn over to the next ones. script.js decides how many fit
+   and where each stands; without it, or with reduced motion, this is the plain grid above. */
+.moving .websites { padding-top: 0; }
+.moving .stage { padding-top: var(--s24); }
+.pin.on .stage { position: sticky; top: var(--hold, 0); }
+.pin.on::after { content: ''; display: block; height: 100vh; height: 100svh; }
+.pin.on .top { margin-bottom: var(--s24); }
+.pin.on .grid { row-gap: var(--s24); padding-bottom: 0; }
+.pin.on .site { align-self: start; }
+.pin.on .away { pointer-events: none; }
+
+/* Contact */
+.contact { padding-block: var(--s48); outline: 0; }
+.contact-in { row-gap: var(--s48); }
+.ways { --across: 4; --first: 1; }
+.ways > p { margin-top: var(--s16); }
+dl { margin-top: var(--s24); }
+dl div { display: grid; grid-template-columns: repeat(var(--across), minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; min-height: 48px; }
+dt { grid-column: 1 / span var(--first); }
+dd { grid-column-end: -1; grid-column-start: calc(var(--first) + 1); overflow-wrap: anywhere; }
+dd a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration-thickness: 2px; }
+.ways > .sample { max-width: none; padding: var(--s16) max(var(--s16), 100% - var(--line)) var(--s16) var(--s16); border: 2px solid var(--rule); border-radius: 18px; }
+.field { max-width: none; margin-bottom: var(--s16); }
+label { display: block; margin-bottom: var(--s4); font-weight: 600; }
+label span { font-weight: 400; }
+input, select, textarea { display: block; width: 100%; min-height: 52px; padding: var(--s8) var(--s16); border: 2px solid var(--rule); border-radius: 18px; background: none; color: var(--text); font: inherit; }
+textarea { padding-right: max(var(--s16), 100% - var(--line)); resize: vertical; }
+select { appearance: none; padding-right: var(--s48); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9' fill='none' stroke='%23161b2c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2l5 5 5-5'/%3E%3C/svg%3E") no-repeat right var(--s16) center / 14px; text-overflow: ellipsis; }
+:is(input, select, textarea):focus { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 0; }
+.wrong { display: block; margin-top: var(--s4); font-weight: 600; }
+.status { margin-top: var(--s16); min-height: 1.55em; }
+
+footer { padding-block: var(--s24); }
+.foot { align-items: center; }
+.foot .logo { grid-column: 1 / span 2; width: 96px; }
+.foot a { grid-column: 3 / -1; justify-self: end; display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+/* Small phones: the words get half the width, so the buttons give up some of theirs. */
+@media (max-width: 539px) { .site .button { padding-inline: var(--s16); } }
+@media (max-width: 1079px) { .site .button { gap: var(--s4); } .site.yours .button { padding-inline: var(--s8); } }
+@media (max-width: 379px) { .site .button { padding-inline: var(--s8); } .site.yours .button { gap: 0; } } /* The arrow has a little space of its own. */
+@media (max-width: 359px) { .site.yours .button { padding-inline: var(--s4); } }
+@media (max-width: 339px) { .site .button { padding-inline: var(--s4); } }
+@media (max-width: 359px) { dl div { display: block; } }
+@media (min-width: 540px) and (max-width: 699px) { .site { --picture: 1; } }
+@media (min-width: 700px) {
+  .hello p { grid-column: 1 / span 3; }
+  .hello .actions { grid-column: 1 / -1; }
+}
+@media (min-width: 700px) and (max-width: 899px) { .site { --tile: 2; --picture: 1; } }
+/* A phone held sideways: the button still belongs on the first screen. */
+@media (max-height: 480px) and (min-width: 540px) { .bar { padding-top: var(--s8); } .bar .logo { width: 64px; } .hello { padding-block: var(--s8) var(--s16); } .hello p { margin-top: var(--s8); } .hello .actions { margin-top: var(--s16); } .hero .button { min-height: 50px; } }
+@media (min-width: 900px) {
+  .bar .logo { grid-column: 1 / span 2; }
+  .bar nav { grid-column: 3 / -1; gap: var(--s24); }
+  .hello { align-self: stretch; grid-template-rows: 1fr auto auto auto 1fr; padding-block: 0 var(--s48); }
+  .hello > :not(.fan) { position: relative; z-index: 1; }
+  .hello h1 { grid-area: 2 / 1 / auto / span 6; max-width: 6.6em; }
+  .hello p { grid-area: 3 / 1 / auto / span 5; }
+  .hello .actions { grid-area: 4 / 1 / auto / span 5; }
+  .sky svg { left: 44%; top: 6%; width: 62%; }
+  .fan { grid-area: 1 / 6 / -1 / -1; height: auto; max-height: none; margin: 0 calc(-1 * var(--margin)) 0 0; }
+  .hero .button { padding-inline: var(--s48); }
+  .websites, .contact { padding-block: var(--s96); }
+  .site { --tile: 6; --picture: 3; }
+  .ways { --across: 5; --first: 2; grid-column: 1 / span 5; }
+  form { grid-column: 7 / -1; }
+}
+/* Wide screens: four side by side, every second one a step lower. */
+@media (min-width: 1080px) {
+  .websites { padding-top: var(--s48); }
+  .top { align-items: baseline; align-items: last baseline; }
+  .top h2 { grid-column: 1 / span 6; }
+  .top p { grid-column: 7 / span 3; margin-top: 0; }
+  .top .link { grid-column: 10 / -1; text-decoration-color: var(--under, currentColor); }
+  .grid { row-gap: var(--s96); padding-bottom: var(--s48); }
+  .site { --tile: 3; --picture: 3; row-gap: var(--s24); align-content: start; }
+  .site .about { grid-column: 1 / -1; }
+  .site:nth-child(even) { transform: translateY(var(--s48)); }
+  .picture { border-radius: 30px; }
+  .pin.on .grid { --step: clamp(0px, (100vh - 700px) * .24, 48px); padding-bottom: var(--step); }
+  .pin.on .site { transform: none; }
+  .pin.on .site:nth-child(even) { position: relative; top: var(--step); }
+  .pin.on .picture { width: min(100%, var(--tall, 900px) * 540 / 944); }
+}
+@media (min-width: 1280px) { .ways { --first: 1; } .note { grid-column: 1 / span 4; } }
+@media (prefers-reduced-motion: reduce) { :root { --press: 1; --nudge: 0px; } [data-state=busy]::after { animation: none !important; } html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }

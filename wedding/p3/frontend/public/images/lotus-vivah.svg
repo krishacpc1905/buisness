@@ -151,5 +151,5 @@
   <text x="540" y="1077" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#4d232b" letter-spacing="3">BLUSH · IVORY · ROSE GOLD</text>
 
   <!-- Footer Note -->
-  <text x="540" y="1142" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="24" fill="#4d232b" opacity="0.82">Candles, lotus pools & timeless celebrations.</text>
+  <text x="540" y="1142" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="24" fill="#4d232b" opacity="0.82">Candles, lotus pools &amp; timeless celebrations.</text>
 </svg>
